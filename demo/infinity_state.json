@@ -2,7 +2,7 @@
   "org_id": "org-cloud-dynasty",
   "receipts": [
     {
-      "id": "103e4874-5b11-4949-a41f-96f7d58fe521",
+      "id": "18f3898a-1653-490f-8c8e-f5dbfbad6912",
       "source_channel": "mobile_photo",
       "original_filename": "mobile_photo_olive.txt",
       "original_path": "/app/applet/demo/sample_receipts/mobile_photo_olive.txt",
@@ -67,7 +67,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.970Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Olive Garden",
@@ -78,8 +78,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.970Z",
+      "updated_at": "2026-12-24T07:28:53.972Z",
       "tags": [
         "normalized",
         "channel:mobile_photo"
@@ -88,7 +88,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "2c414236-72de-411a-969b-b78dfb103788",
+      "id": "d3d0fc43-a7e6-4d78-86e2-dda14cc197e6",
       "source_channel": "paper_scan",
       "original_filename": "scan_uber.txt",
       "original_path": "/app/applet/demo/sample_receipts/scan_uber.txt",
@@ -150,7 +150,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.970Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Uber",
@@ -161,8 +161,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.970Z",
+      "updated_at": "2026-12-24T07:28:53.972Z",
       "tags": [
         "normalized",
         "channel:paper_scan"
@@ -171,7 +171,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "00c0fe88-908d-4fee-bbe3-b7bdaa31f348",
+      "id": "07303067-4f98-4354-8457-7bc8dfb6f6f0",
       "source_channel": "pdf_upload",
       "original_filename": "pdf_staples.txt",
       "original_path": "/app/applet/demo/sample_receipts/pdf_staples.txt",
@@ -250,7 +250,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.971Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Staples",
@@ -261,8 +261,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.971Z",
+      "updated_at": "2026-12-24T07:28:53.972Z",
       "tags": [
         "normalized",
         "channel:pdf_upload"
@@ -271,7 +271,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "d9386a3b-8f54-41ca-9c22-32d46bb48c8f",
+      "id": "b827b558-dd79-43f9-b172-97a7186cbec2",
       "source_channel": "mobile_photo",
       "original_filename": "photo_starbucks.txt",
       "original_path": "/app/applet/demo/sample_receipts/photo_starbucks.txt",
@@ -346,7 +346,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.971Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Starbucks Coffee",
@@ -357,8 +357,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.971Z",
+      "updated_at": "2026-12-24T07:28:53.973Z",
       "tags": [
         "normalized",
         "channel:mobile_photo"
@@ -367,7 +367,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "a7a667bc-c681-44d0-adf2-ec704b4ccbca",
+      "id": "973867e1-ed53-4d0c-bba9-ee85f10dd6b1",
       "source_channel": "email_attachment",
       "original_filename": "email_aws.txt",
       "original_path": "/app/applet/demo/sample_receipts/email_aws.txt",
@@ -439,7 +439,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.971Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Amazon Web Services Inc.",
@@ -450,8 +450,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.971Z",
+      "updated_at": "2026-12-24T07:28:53.973Z",
       "tags": [
         "normalized",
         "channel:email_attachment"
@@ -460,7 +460,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "f641a165-9ee7-4245-8251-8acf99161dea",
+      "id": "d3ba0fe4-a28d-478c-a739-31d9256589bb",
       "source_channel": "unknown",
       "original_filename": "noise_unmatched.txt",
       "original_path": "/app/applet/demo/sample_receipts/noise_unmatched.txt",
@@ -517,7 +517,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.971Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Screwdriver Set",
@@ -528,8 +528,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.971Z",
+      "updated_at": "2026-12-24T07:28:53.973Z",
       "tags": [
         "normalized",
         "channel:unknown"
@@ -538,7 +538,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+      "id": "d4062f66-2c7f-4370-8b07-8bff00cfa4a9",
       "source_channel": "email_attachment",
       "original_filename": "email_eu_hotel_facture.txt",
       "original_path": "/app/applet/demo/sample_receipts/email_eu_hotel_facture.txt",
@@ -602,7 +602,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.971Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Hotel Lumiere Paris",
@@ -613,8 +613,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.940Z",
+      "created_at": "2026-12-24T07:28:53.971Z",
+      "updated_at": "2026-12-24T07:28:53.973Z",
       "tags": [
         "normalized",
         "channel:email_attachment"
@@ -623,7 +623,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+      "id": "797bab40-34ce-4686-b5c5-ceff8398cda7",
       "source_channel": "pdf_upload",
       "original_filename": "pdf_refund_delta.txt",
       "original_path": "/app/applet/demo/sample_receipts/pdf_refund_delta.txt",
@@ -681,7 +681,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.971Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Delta Air Lines",
@@ -692,8 +692,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.941Z",
+      "created_at": "2026-12-24T07:28:53.971Z",
+      "updated_at": "2026-12-24T07:28:53.973Z",
       "tags": [
         "normalized",
         "channel:pdf_upload",
@@ -703,7 +703,7 @@
       "brand": "Cloud Dynasty · ReceiptFlow Infinity"
     },
     {
-      "id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+      "id": "56f4ca5c-a126-44f1-8ce0-e2e740183534",
       "source_channel": "paper_scan",
       "original_filename": "scan_math_variance.txt",
       "original_path": "/app/applet/demo/sample_receipts/scan_math_variance.txt",
@@ -768,7 +768,7 @@
       "version_history": [
         {
           "version": 1,
-          "timestamp": "2026-12-24T07:20:15.939Z",
+          "timestamp": "2026-12-24T07:28:53.972Z",
           "actor": "System Normalizer",
           "reason": "Ingested via plaintext",
           "merchant": "Summit Catering Co",
@@ -779,8 +779,8 @@
           "matched_expense_id": null
         }
       ],
-      "created_at": "2026-12-24T07:20:15.939Z",
-      "updated_at": "2026-12-24T07:20:15.941Z",
+      "created_at": "2026-12-24T07:28:53.972Z",
+      "updated_at": "2026-12-24T07:28:53.974Z",
       "tags": [
         "normalized",
         "channel:paper_scan"
@@ -811,7 +811,7 @@
       "approval_status": "pending",
       "reimbursement_status": "pending",
       "is_recurring": false,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "exp-002",
@@ -834,7 +834,7 @@
       "approval_status": "pending",
       "reimbursement_status": "pending",
       "is_recurring": false,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "exp-003",
@@ -857,7 +857,7 @@
       "approval_status": "pending",
       "reimbursement_status": "none",
       "is_recurring": false,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "exp-004",
@@ -880,7 +880,7 @@
       "approval_status": "pending",
       "reimbursement_status": "pending",
       "is_recurring": false,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "exp-005",
@@ -903,7 +903,7 @@
       "approval_status": "pending",
       "reimbursement_status": "none",
       "is_recurring": true,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "exp-006",
@@ -926,7 +926,7 @@
       "approval_status": "pending",
       "reimbursement_status": "pending",
       "is_recurring": false,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "exp-007",
@@ -949,7 +949,7 @@
       "approval_status": "approved",
       "reimbursement_status": "none",
       "is_recurring": true,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     }
   ],
   "projects": [
@@ -1034,7 +1034,7 @@
         "currency": "USD"
       },
       "alert_threshold_pct": 80,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "bgt-beta",
@@ -1047,7 +1047,7 @@
         "currency": "USD"
       },
       "alert_threshold_pct": 80,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "bgt-gamma",
@@ -1060,7 +1060,7 @@
         "currency": "USD"
       },
       "alert_threshold_pct": 75,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "bgt-meals",
@@ -1073,7 +1073,7 @@
         "currency": "USD"
       },
       "alert_threshold_pct": 60,
-      "created_at": "2026-12-24T07:20:15.940Z"
+      "created_at": "2026-12-24T07:28:53.972Z"
     }
   ],
   "policies": [
@@ -1176,33 +1176,33 @@
       "rule_code": "INCONSISTENT_TOTAL",
       "title": "Subtotal and tax do not match total",
       "description": "Summit Catering Co: subtotal (120.00) + tax (12.00) = 132.00, but total is 165.00 (variance 33.00). Verify OCR or document integrity.",
-      "receipt_id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+      "receipt_id": "56f4ca5c-a126-44f1-8ce0-e2e740183534",
       "expense_id": null,
-      "id": "anm-a28dded97ba8",
+      "id": "anm-ef25d28cd45c",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     },
     {
       "severity": "medium",
       "rule_code": "REFUND_OR_REVERSAL",
       "title": "Refund or credit memo detected",
       "description": "Delta Air Lines (USD 85.00) appears to be a credit memo or refund. Confirm reversal entry before posting.",
-      "receipt_id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+      "receipt_id": "797bab40-34ce-4686-b5c5-ceff8398cda7",
       "expense_id": null,
-      "id": "anm-ca10b31adf0b",
+      "id": "anm-eaf36d097bf5",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     },
     {
       "severity": "medium",
       "rule_code": "UNEXPECTED_CURRENCY",
       "title": "Unexpected transaction currency",
       "description": "Hotel Lumiere Paris is billed in EUR, outside policy \"Standard Corporate Spend Policy\" allowed currencies (USD).",
-      "receipt_id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+      "receipt_id": "d4062f66-2c7f-4370-8b07-8bff00cfa4a9",
       "expense_id": null,
-      "id": "anm-4ac7152b7f46",
+      "id": "anm-9d79c7d7f0f9",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     },
     {
       "severity": "medium",
@@ -1213,7 +1213,7 @@
       "expense_id": "exp-006",
       "id": "anm-2f3d85c15cc1",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     },
     {
       "severity": "medium",
@@ -1224,7 +1224,7 @@
       "expense_id": "exp-007",
       "id": "anm-1098b96023e2",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     },
     {
       "severity": "medium",
@@ -1235,7 +1235,7 @@
       "expense_id": null,
       "id": "anm-4d2604b0ce9b",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     },
     {
       "severity": "medium",
@@ -1246,7 +1246,7 @@
       "expense_id": null,
       "id": "anm-5ac0684bf07e",
       "status": "open",
-      "created_at": "2026-12-24T07:20:15.941Z"
+      "created_at": "2026-12-24T07:28:53.974Z"
     }
   ],
   "automations": [
@@ -1258,7 +1258,7 @@
       "action": "Extract fields, assign canonical filename, score document quality",
       "enabled": true,
       "runs_count": 9,
-      "last_run_at": "2026-12-24T07:20:15.940Z"
+      "last_run_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "auto-2",
@@ -1278,7 +1278,7 @@
       "action": "Create exception flag and notify Finance Reviewer",
       "enabled": true,
       "runs_count": 4,
-      "last_run_at": "2026-12-24T07:20:15.940Z"
+      "last_run_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "auto-4",
@@ -1288,7 +1288,7 @@
       "action": "Generate budget warning notification",
       "enabled": true,
       "runs_count": 1,
-      "last_run_at": "2026-12-24T07:20:15.940Z"
+      "last_run_at": "2026-12-24T07:28:53.972Z"
     },
     {
       "id": "auto-5",
@@ -1298,13 +1298,13 @@
       "action": "Flag missing receipt alert for owner follow-up",
       "enabled": true,
       "runs_count": 1,
-      "last_run_at": "2026-12-24T07:20:15.940Z"
+      "last_run_at": "2026-12-24T07:28:53.972Z"
     }
   ],
   "audit_logs": [
     {
-      "id": "log-26620ad1",
-      "timestamp": "2026-12-24T07:20:15.940Z",
+      "id": "log-b1273ecf",
+      "timestamp": "2026-12-24T07:28:53.972Z",
       "actor": "System",
       "role": "system",
       "action": "ledger.initialized",
@@ -1315,9 +1315,9 @@
   ],
   "notifications": [
     {
-      "id": "ntf-8eeef068",
+      "id": "ntf-ae06806c",
       "read": false,
-      "created_at": "2026-12-24T07:20:15.941Z",
+      "created_at": "2026-12-24T07:28:53.974Z",
       "title": "2 missing receipts above policy limit",
       "message": "Expense \"Executive hotel stay — NYC summit\" (USD 420.00) requires supporting documentation under \"Standard Corporate Spend Policy\". Expense \"Prior month CI/CD compute\" (USD 310.00) requires supporting documentation under \"Standard Corporate Spend Policy\".",
       "severity": "warning",
@@ -1325,9 +1325,9 @@
       "entity_id": "anm-2f3d85c15cc1"
     },
     {
-      "id": "ntf-2617bf18",
+      "id": "ntf-2494a7b7",
       "read": false,
-      "created_at": "2026-12-24T07:20:15.941Z",
+      "created_at": "2026-12-24T07:28:53.974Z",
       "title": "Budget approaching limit: Meals Category Cap",
       "message": "Meals Category Cap (2026-12) has consumed USD 63.25 of 100.00 (63%).",
       "severity": "warning",
@@ -1335,9 +1335,9 @@
       "entity_id": "anm-5ac0684bf07e"
     },
     {
-      "id": "ntf-6d06de1b",
+      "id": "ntf-f15898c1",
       "read": false,
-      "created_at": "2026-12-24T07:20:15.941Z",
+      "created_at": "2026-12-24T07:28:53.974Z",
       "title": "Budget approaching limit: Alpha Consulting Monthly",
       "message": "Alpha Consulting Monthly (2026-12) has consumed USD 501.15 of 600.00 (84%).",
       "severity": "warning",
@@ -1345,20 +1345,20 @@
       "entity_id": "anm-4d2604b0ce9b"
     },
     {
-      "id": "ntf-55c6108e",
+      "id": "ntf-d6d8de38",
       "read": false,
-      "created_at": "2026-12-24T07:20:15.941Z",
+      "created_at": "2026-12-24T07:28:53.974Z",
       "title": "Subtotal and tax do not match total",
       "message": "Summit Catering Co: subtotal (120.00) + tax (12.00) = 132.00, but total is 165.00 (variance 33.00). Verify OCR or document integrity.",
       "severity": "error",
       "entity_type": "receipt",
-      "entity_id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518"
+      "entity_id": "56f4ca5c-a126-44f1-8ce0-e2e740183534"
     }
   ],
   "run_history": [
     {
-      "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
-      "finished_at": "2026-12-24T07:20:15.941Z",
+      "run_id": "b517429c-d344-4c87-9ef4-94970b655ce6",
+      "finished_at": "2026-12-24T07:28:53.974Z",
       "receipts_processed": 9,
       "matched": 5,
       "partial": 0,
@@ -1369,9 +1369,9 @@
     }
   ],
   "report": {
-    "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
-    "started_at": "2026-12-24T07:20:15.940Z",
-    "finished_at": "2026-12-24T07:20:15.941Z",
+    "run_id": "b517429c-d344-4c87-9ef4-94970b655ce6",
+    "started_at": "2026-12-24T07:28:53.972Z",
+    "finished_at": "2026-12-24T07:28:53.974Z",
     "receipts_processed": 9,
     "matched": 5,
     "partial": 0,
@@ -1384,7 +1384,7 @@
     "low_confidence": 0,
     "results": [
       {
-        "receipt_id": "103e4874-5b11-4949-a41f-96f7d58fe521",
+        "receipt_id": "18f3898a-1653-490f-8c8e-f5dbfbad6912",
         "expense_id": "exp-001",
         "project_id": "prj-alpha",
         "score": 0.965,
@@ -1410,7 +1410,7 @@
         }
       },
       {
-        "receipt_id": "2c414236-72de-411a-969b-b78dfb103788",
+        "receipt_id": "d3d0fc43-a7e6-4d78-86e2-dda14cc197e6",
         "expense_id": "exp-002",
         "project_id": "prj-alpha",
         "score": 0.965,
@@ -1436,7 +1436,7 @@
         }
       },
       {
-        "receipt_id": "00c0fe88-908d-4fee-bbe3-b7bdaa31f348",
+        "receipt_id": "07303067-4f98-4354-8457-7bc8dfb6f6f0",
         "expense_id": "exp-003",
         "project_id": "prj-beta",
         "score": 1,
@@ -1463,7 +1463,7 @@
         }
       },
       {
-        "receipt_id": "d9386a3b-8f54-41ca-9c22-32d46bb48c8f",
+        "receipt_id": "b827b558-dd79-43f9-b172-97a7186cbec2",
         "expense_id": "exp-004",
         "project_id": "prj-beta",
         "score": 0.965,
@@ -1489,7 +1489,7 @@
         }
       },
       {
-        "receipt_id": "a7a667bc-c681-44d0-adf2-ec704b4ccbca",
+        "receipt_id": "973867e1-ed53-4d0c-bba9-ee85f10dd6b1",
         "expense_id": "exp-005",
         "project_id": "prj-gamma",
         "score": 0.965,
@@ -1515,7 +1515,7 @@
         }
       },
       {
-        "receipt_id": "f641a165-9ee7-4245-8251-8acf99161dea",
+        "receipt_id": "d3ba0fe4-a28d-478c-a739-31d9256589bb",
         "expense_id": null,
         "project_id": null,
         "score": 0.29,
@@ -1539,7 +1539,7 @@
         }
       },
       {
-        "receipt_id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+        "receipt_id": "d4062f66-2c7f-4370-8b07-8bff00cfa4a9",
         "expense_id": null,
         "project_id": null,
         "score": 0.1788,
@@ -1564,7 +1564,7 @@
         }
       },
       {
-        "receipt_id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+        "receipt_id": "797bab40-34ce-4686-b5c5-ceff8398cda7",
         "expense_id": null,
         "project_id": null,
         "score": 0.3248,
@@ -1589,7 +1589,7 @@
         }
       },
       {
-        "receipt_id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+        "receipt_id": "56f4ca5c-a126-44f1-8ce0-e2e740183534",
         "expense_id": null,
         "project_id": null,
         "score": 0.3244,
@@ -1628,7 +1628,7 @@
     "total_receipt_value": "909.13",
     "reconciled_value": "457.64",
     "coverage_pct": 71,
-    "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
+    "run_id": "b517429c-d344-4c87-9ef4-94970b655ce6",
     "artifacts": {
       "normalized_receipts": "demo/normalized_receipts.json",
       "report": "demo/reconciliation_report.json",

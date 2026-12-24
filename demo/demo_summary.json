@@ -11,7 +11,7 @@
   "total_receipt_value": "909.13",
   "reconciled_value": "457.64",
   "coverage_pct": 71,
-  "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
+  "run_id": "b517429c-d344-4c87-9ef4-94970b655ce6",
   "artifacts": {
     "normalized_receipts": "demo/normalized_receipts.json",
     "report": "demo/reconciliation_report.json",

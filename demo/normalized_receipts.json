@@ -1,6 +1,6 @@
 [
   {
-    "id": "103e4874-5b11-4949-a41f-96f7d58fe521",
+    "id": "18f3898a-1653-490f-8c8e-f5dbfbad6912",
     "source_channel": "mobile_photo",
     "original_filename": "mobile_photo_olive.txt",
     "original_path": "/app/applet/demo/sample_receipts/mobile_photo_olive.txt",
@@ -65,7 +65,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.970Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Olive Garden",
@@ -76,8 +76,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.970Z",
+    "updated_at": "2026-12-24T07:28:53.972Z",
     "tags": [
       "normalized",
       "channel:mobile_photo"
@@ -86,7 +86,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "2c414236-72de-411a-969b-b78dfb103788",
+    "id": "d3d0fc43-a7e6-4d78-86e2-dda14cc197e6",
     "source_channel": "paper_scan",
     "original_filename": "scan_uber.txt",
     "original_path": "/app/applet/demo/sample_receipts/scan_uber.txt",
@@ -148,7 +148,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.970Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Uber",
@@ -159,8 +159,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.970Z",
+    "updated_at": "2026-12-24T07:28:53.972Z",
     "tags": [
       "normalized",
       "channel:paper_scan"
@@ -169,7 +169,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "00c0fe88-908d-4fee-bbe3-b7bdaa31f348",
+    "id": "07303067-4f98-4354-8457-7bc8dfb6f6f0",
     "source_channel": "pdf_upload",
     "original_filename": "pdf_staples.txt",
     "original_path": "/app/applet/demo/sample_receipts/pdf_staples.txt",
@@ -248,7 +248,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.971Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Staples",
@@ -259,8 +259,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.971Z",
+    "updated_at": "2026-12-24T07:28:53.972Z",
     "tags": [
       "normalized",
       "channel:pdf_upload"
@@ -269,7 +269,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "d9386a3b-8f54-41ca-9c22-32d46bb48c8f",
+    "id": "b827b558-dd79-43f9-b172-97a7186cbec2",
     "source_channel": "mobile_photo",
     "original_filename": "photo_starbucks.txt",
     "original_path": "/app/applet/demo/sample_receipts/photo_starbucks.txt",
@@ -344,7 +344,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.971Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Starbucks Coffee",
@@ -355,8 +355,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.971Z",
+    "updated_at": "2026-12-24T07:28:53.973Z",
     "tags": [
       "normalized",
       "channel:mobile_photo"
@@ -365,7 +365,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "a7a667bc-c681-44d0-adf2-ec704b4ccbca",
+    "id": "973867e1-ed53-4d0c-bba9-ee85f10dd6b1",
     "source_channel": "email_attachment",
     "original_filename": "email_aws.txt",
     "original_path": "/app/applet/demo/sample_receipts/email_aws.txt",
@@ -437,7 +437,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.971Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Amazon Web Services Inc.",
@@ -448,8 +448,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.971Z",
+    "updated_at": "2026-12-24T07:28:53.973Z",
     "tags": [
       "normalized",
       "channel:email_attachment"
@@ -458,7 +458,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "f641a165-9ee7-4245-8251-8acf99161dea",
+    "id": "d3ba0fe4-a28d-478c-a739-31d9256589bb",
     "source_channel": "unknown",
     "original_filename": "noise_unmatched.txt",
     "original_path": "/app/applet/demo/sample_receipts/noise_unmatched.txt",
@@ -515,7 +515,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.971Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Screwdriver Set",
@@ -526,8 +526,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.971Z",
+    "updated_at": "2026-12-24T07:28:53.973Z",
     "tags": [
       "normalized",
       "channel:unknown"
@@ -536,7 +536,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+    "id": "d4062f66-2c7f-4370-8b07-8bff00cfa4a9",
     "source_channel": "email_attachment",
     "original_filename": "email_eu_hotel_facture.txt",
     "original_path": "/app/applet/demo/sample_receipts/email_eu_hotel_facture.txt",
@@ -600,7 +600,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.971Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Hotel Lumiere Paris",
@@ -611,8 +611,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.940Z",
+    "created_at": "2026-12-24T07:28:53.971Z",
+    "updated_at": "2026-12-24T07:28:53.973Z",
     "tags": [
       "normalized",
       "channel:email_attachment"
@@ -621,7 +621,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+    "id": "797bab40-34ce-4686-b5c5-ceff8398cda7",
     "source_channel": "pdf_upload",
     "original_filename": "pdf_refund_delta.txt",
     "original_path": "/app/applet/demo/sample_receipts/pdf_refund_delta.txt",
@@ -679,7 +679,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.971Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Delta Air Lines",
@@ -690,8 +690,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.941Z",
+    "created_at": "2026-12-24T07:28:53.971Z",
+    "updated_at": "2026-12-24T07:28:53.973Z",
     "tags": [
       "normalized",
       "channel:pdf_upload",
@@ -701,7 +701,7 @@
     "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+    "id": "56f4ca5c-a126-44f1-8ce0-e2e740183534",
     "source_channel": "paper_scan",
     "original_filename": "scan_math_variance.txt",
     "original_path": "/app/applet/demo/sample_receipts/scan_math_variance.txt",
@@ -766,7 +766,7 @@
     "version_history": [
       {
         "version": 1,
-        "timestamp": "2026-12-24T07:20:15.939Z",
+        "timestamp": "2026-12-24T07:28:53.972Z",
         "actor": "System Normalizer",
         "reason": "Ingested via plaintext",
         "merchant": "Summit Catering Co",
@@ -777,8 +777,8 @@
         "matched_expense_id": null
       }
     ],
-    "created_at": "2026-12-24T07:20:15.939Z",
-    "updated_at": "2026-12-24T07:20:15.941Z",
+    "created_at": "2026-12-24T07:28:53.972Z",
+    "updated_at": "2026-12-24T07:28:53.974Z",
     "tags": [
       "normalized",
       "channel:paper_scan"

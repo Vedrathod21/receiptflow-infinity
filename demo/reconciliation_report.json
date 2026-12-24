@@ -1,7 +1,7 @@
 {
-  "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
-  "started_at": "2026-12-24T07:20:15.940Z",
-  "finished_at": "2026-12-24T07:20:15.941Z",
+  "run_id": "b517429c-d344-4c87-9ef4-94970b655ce6",
+  "started_at": "2026-12-24T07:28:53.972Z",
+  "finished_at": "2026-12-24T07:28:53.974Z",
   "receipts_processed": 9,
   "matched": 5,
   "partial": 0,
@@ -14,7 +14,7 @@
   "low_confidence": 0,
   "results": [
     {
-      "receipt_id": "103e4874-5b11-4949-a41f-96f7d58fe521",
+      "receipt_id": "18f3898a-1653-490f-8c8e-f5dbfbad6912",
       "expense_id": "exp-001",
       "project_id": "prj-alpha",
       "score": 0.965,
@@ -40,7 +40,7 @@
       }
     },
     {
-      "receipt_id": "2c414236-72de-411a-969b-b78dfb103788",
+      "receipt_id": "d3d0fc43-a7e6-4d78-86e2-dda14cc197e6",
       "expense_id": "exp-002",
       "project_id": "prj-alpha",
       "score": 0.965,
@@ -66,7 +66,7 @@
       }
     },
     {
-      "receipt_id": "00c0fe88-908d-4fee-bbe3-b7bdaa31f348",
+      "receipt_id": "07303067-4f98-4354-8457-7bc8dfb6f6f0",
       "expense_id": "exp-003",
       "project_id": "prj-beta",
       "score": 1,
@@ -93,7 +93,7 @@
       }
     },
     {
-      "receipt_id": "d9386a3b-8f54-41ca-9c22-32d46bb48c8f",
+      "receipt_id": "b827b558-dd79-43f9-b172-97a7186cbec2",
       "expense_id": "exp-004",
       "project_id": "prj-beta",
       "score": 0.965,
@@ -119,7 +119,7 @@
       }
     },
     {
-      "receipt_id": "a7a667bc-c681-44d0-adf2-ec704b4ccbca",
+      "receipt_id": "973867e1-ed53-4d0c-bba9-ee85f10dd6b1",
       "expense_id": "exp-005",
       "project_id": "prj-gamma",
       "score": 0.965,
@@ -145,7 +145,7 @@
       }
     },
     {
-      "receipt_id": "f641a165-9ee7-4245-8251-8acf99161dea",
+      "receipt_id": "d3ba0fe4-a28d-478c-a739-31d9256589bb",
       "expense_id": null,
       "project_id": null,
       "score": 0.29,
@@ -169,7 +169,7 @@
       }
     },
     {
-      "receipt_id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+      "receipt_id": "d4062f66-2c7f-4370-8b07-8bff00cfa4a9",
       "expense_id": null,
       "project_id": null,
       "score": 0.1788,
@@ -194,7 +194,7 @@
       }
     },
     {
-      "receipt_id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+      "receipt_id": "797bab40-34ce-4686-b5c5-ceff8398cda7",
       "expense_id": null,
       "project_id": null,
       "score": 0.3248,
@@ -219,7 +219,7 @@
       }
     },
     {
-      "receipt_id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+      "receipt_id": "56f4ca5c-a126-44f1-8ce0-e2e740183534",
       "expense_id": null,
       "project_id": null,
       "score": 0.3244,
