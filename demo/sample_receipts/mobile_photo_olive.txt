@@ -1,0 +1,12 @@
+OLIVE GARDEN
+123 Main Street
+Thank you for dining with us!
+
+12/22/2026
+Server: Maria
+
+Subtotal          $42.50
+Tax                $6.25
+TOTAL             $48.75
+
+Visa ****1234

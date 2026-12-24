@@ -1,0 +1,12 @@
+Uber
+Trip receipt
+
+2026-12-19
+From: 100 Market St
+To: SFO Terminal 2
+
+Fare               $28.90
+Taxes & Fees        $3.50
+Total              $32.40
+
+Paid with Visa

@@ -1,0 +1,11 @@
+Starbucks Coffee
+#4829
+
+12/21/26
+Grande Latte          $5.75
+Croissant             $3.95
+Bottled Water         $2.45
+Tax                   $2.35
+TOTAL                $14.50
+
+Thank you!

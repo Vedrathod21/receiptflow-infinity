@@ -1,0 +1,12 @@
+Amazon Web Services, Inc.
+Invoice
+
+Invoice Date: 17/12/2026
+Account: 1234-5678-9012
+
+Service Period Charges
+EC2 Compute               $180.00
+S3 Storage                 $45.00
+Data Transfer              $24.00
+
+Total Amount Due         $249.00 USD

@@ -1,0 +1,13 @@
+STAPLES
+Store #4821
+
+Date: Dec 23, 2026
+
+Item                  Qty    Price
+Printer Paper 5pk      2    $24.99
+USB-C Hub              1    $49.99
+Desk Organizer         1    $13.02
+
+Subtotal                    $112.99
+Tax                           $0.00
+TOTAL                       $112.99

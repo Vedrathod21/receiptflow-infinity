@@ -1,0 +1,109 @@
+{
+  "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile",
+  "receipts_processed": 6,
+  "matched_high": 5,
+  "partial": 0,
+  "unmatched": 1,
+  "run_id": "23020358-a1a0-4018-9e10-4bf4098ae16a",
+  "artifacts": {
+    "normalized_receipts": "demo/normalized_receipts.json",
+    "report": "demo/reconciliation_report.json",
+    "samples": "demo/sample_receipts"
+  },
+  "per_receipt": [
+    {
+      "file": "mobile_photo_olive.txt",
+      "merchant": "Olive Garden",
+      "total": "48.75",
+      "date": "2026-12-22",
+      "status": "matched",
+      "score": 0.965,
+      "confidence": "high",
+      "matched_expense": "exp-001",
+      "reasons": [
+        "amount exact/near ($48.75)",
+        "same or adjacent date",
+        "merchant match (Olive Garden)",
+        "project affinity"
+      ]
+    },
+    {
+      "file": "scan_uber.txt",
+      "merchant": "Uber",
+      "total": "32.40",
+      "date": "2026-12-19",
+      "status": "matched",
+      "score": 0.965,
+      "confidence": "high",
+      "matched_expense": "exp-002",
+      "reasons": [
+        "amount exact/near ($32.40)",
+        "same or adjacent date",
+        "merchant match (Uber)",
+        "project affinity"
+      ]
+    },
+    {
+      "file": "pdf_staples.txt",
+      "merchant": "Staples",
+      "total": "112.99",
+      "date": "2026-12-23",
+      "status": "matched",
+      "score": 0.965,
+      "confidence": "high",
+      "matched_expense": "exp-003",
+      "reasons": [
+        "amount exact/near ($112.99)",
+        "same or adjacent date",
+        "merchant match (Staples)",
+        "project affinity"
+      ]
+    },
+    {
+      "file": "photo_starbucks.txt",
+      "merchant": "Starbucks Coffee",
+      "total": "14.50",
+      "date": "2026-12-21",
+      "status": "matched",
+      "score": 0.965,
+      "confidence": "high",
+      "matched_expense": "exp-004",
+      "reasons": [
+        "amount exact/near ($14.50)",
+        "same or adjacent date",
+        "merchant match (Starbucks)",
+        "project affinity"
+      ]
+    },
+    {
+      "file": "email_aws.txt",
+      "merchant": "Amazon Web Services Inc.",
+      "total": "249.00",
+      "date": "2026-12-17",
+      "status": "matched",
+      "score": 0.965,
+      "confidence": "high",
+      "matched_expense": "exp-005",
+      "reasons": [
+        "amount exact/near ($249.00)",
+        "same or adjacent date",
+        "merchant match (Amazon Web Services)",
+        "project affinity"
+      ]
+    },
+    {
+      "file": "noise_unmatched.txt",
+      "merchant": "Screwdriver Set",
+      "total": "19.99",
+      "date": "2026-12-24",
+      "status": "unmatched",
+      "score": 0.335,
+      "confidence": "none",
+      "matched_expense": null,
+      "reasons": [
+        "same or adjacent date",
+        "project affinity"
+      ]
+    }
+  ]
+}

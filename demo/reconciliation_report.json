@@ -1,0 +1,97 @@
+{
+  "run_id": "23020358-a1a0-4018-9e10-4bf4098ae16a",
+  "started_at": "2026-12-24T06:29:20.073892",
+  "finished_at": "2026-12-24T06:29:20.074528",
+  "receipts_processed": 6,
+  "matched": 5,
+  "partial": 0,
+  "unmatched": 1,
+  "high_confidence": 5,
+  "medium_confidence": 0,
+  "low_confidence": 0,
+  "results": [
+    {
+      "receipt_id": "c36be68d-1cfe-44c7-b91a-2372a800cb4f",
+      "expense_id": "exp-001",
+      "project_id": "prj-alpha",
+      "score": 0.965,
+      "confidence": "high",
+      "reasons": [
+        "amount exact/near ($48.75)",
+        "same or adjacent date",
+        "merchant match (Olive Garden)",
+        "project affinity"
+      ],
+      "suggested_action": "auto_accept"
+    },
+    {
+      "receipt_id": "3ba8e031-20e2-47b9-870b-80fa46b8a0de",
+      "expense_id": "exp-002",
+      "project_id": "prj-alpha",
+      "score": 0.965,
+      "confidence": "high",
+      "reasons": [
+        "amount exact/near ($32.40)",
+        "same or adjacent date",
+        "merchant match (Uber)",
+        "project affinity"
+      ],
+      "suggested_action": "auto_accept"
+    },
+    {
+      "receipt_id": "19f93a0c-fb2b-497b-bda9-c5dbdfa5b653",
+      "expense_id": "exp-003",
+      "project_id": "prj-beta",
+      "score": 0.965,
+      "confidence": "high",
+      "reasons": [
+        "amount exact/near ($112.99)",
+        "same or adjacent date",
+        "merchant match (Staples)",
+        "project affinity"
+      ],
+      "suggested_action": "auto_accept"
+    },
+    {
+      "receipt_id": "8012bc4d-73c4-4858-9720-a37f2d6d5f31",
+      "expense_id": "exp-004",
+      "project_id": "prj-beta",
+      "score": 0.965,
+      "confidence": "high",
+      "reasons": [
+        "amount exact/near ($14.50)",
+        "same or adjacent date",
+        "merchant match (Starbucks)",
+        "project affinity"
+      ],
+      "suggested_action": "auto_accept"
+    },
+    {
+      "receipt_id": "6257a70b-6f0a-4cdb-a373-aa4fe64a4bb4",
+      "expense_id": "exp-005",
+      "project_id": "prj-gamma",
+      "score": 0.965,
+      "confidence": "high",
+      "reasons": [
+        "amount exact/near ($249.00)",
+        "same or adjacent date",
+        "merchant match (Amazon Web Services)",
+        "project affinity"
+      ],
+      "suggested_action": "auto_accept"
+    },
+    {
+      "receipt_id": "882b9670-07d0-43c6-9fcb-d2e00676b0f0",
+      "expense_id": null,
+      "project_id": null,
+      "score": 0.335,
+      "confidence": "none",
+      "reasons": [
+        "same or adjacent date",
+        "project affinity"
+      ],
+      "suggested_action": "no_match"
+    }
+  ],
+  "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+}
