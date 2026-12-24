@@ -1,5 +1,6 @@
 {
   "name": "ReceiptFlow Reconcile",
   "description": "Cross-channel receipt normalization and automatic matching to expenses and projects.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

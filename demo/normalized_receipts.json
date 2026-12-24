@@ -1,9 +1,11 @@
 [
   {
-    "id": "d37a3fad-8a24-469a-ba4c-5b2ab5f0db6a",
-    "source_channel": "unknown",
+    "id": "103e4874-5b11-4949-a41f-96f7d58fe521",
+    "source_channel": "mobile_photo",
     "original_filename": "mobile_photo_olive.txt",
     "original_path": "/app/applet/demo/sample_receipts/mobile_photo_olive.txt",
+    "canonical_filename": "2026-12-22_olive-garden_48.75_mobile-photo_ALPHA.txt",
+    "ledger_folder": "ledger/2026/12/ALPHA",
     "merchant": "Olive Garden",
     "merchant_normalized": "olive garden",
     "transaction_date": "2026-12-22",
@@ -11,38 +13,85 @@
       "amount": "48.75",
       "currency": "USD"
     },
-    "tax": null,
-    "subtotal": null,
+    "tax": {
+      "amount": "6.25",
+      "currency": "USD"
+    },
+    "subtotal": {
+      "amount": "42.50",
+      "currency": "USD"
+    },
+    "payment_method": "Visa ••1234",
+    "transaction_ref": null,
+    "category": "Meals",
     "currency": "USD",
+    "language": "en",
+    "is_refund": false,
     "line_items": [],
     "raw_text": "OLIVE GARDEN\n123 Main Street\nThank you for dining with us!\n\n12/22/2026\nServer: Maria\n\nSubtotal          $42.50\nTax                $6.25\nTOTAL             $48.75\n\nVisa ****1234\n",
     "extraction_confidence": 0.95,
     "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
     "status": "matched",
+    "approval_status": "pending",
     "matched_expense_id": "exp-001",
     "matched_project_id": "prj-alpha",
+    "department_id": "dept-consulting",
     "match_score": 0.965,
     "match_confidence": "high",
     "match_reasons": [
-      "amount exact/near ($48.75)",
+      "amount exact/near (USD 48.75)",
       "same or adjacent date",
       "merchant match (Olive Garden)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:42:19.661Z",
-    "updated_at": "2026-12-24T06:42:19.665Z",
+    "score_breakdown": {
+      "amount": 1,
+      "date": 1,
+      "merchant": 1,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Olive Garden",
+        "transaction_date": "2026-12-22",
+        "total_amount": "48.75",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
     "tags": [
       "normalized",
-      "channel:unknown"
+      "channel:mobile_photo"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "3141a783-7ed1-4b82-86c3-dcf99c098e75",
-    "source_channel": "unknown",
+    "id": "2c414236-72de-411a-969b-b78dfb103788",
+    "source_channel": "paper_scan",
     "original_filename": "scan_uber.txt",
     "original_path": "/app/applet/demo/sample_receipts/scan_uber.txt",
+    "canonical_filename": "2026-12-19_uber_32.40_paper-scan_ALPHA.txt",
+    "ledger_folder": "ledger/2026/12/ALPHA",
     "merchant": "Uber",
     "merchant_normalized": "uber",
     "transaction_date": "2026-12-19",
@@ -50,38 +99,82 @@
       "amount": "32.40",
       "currency": "USD"
     },
-    "tax": null,
+    "tax": {
+      "amount": "3.50",
+      "currency": "USD"
+    },
     "subtotal": null,
+    "payment_method": "Visa",
+    "transaction_ref": "2026-12-19",
+    "category": "Travel",
     "currency": "USD",
+    "language": "en",
+    "is_refund": false,
     "line_items": [],
     "raw_text": "Uber\nTrip receipt\n\n2026-12-19\nFrom: 100 Market St\nTo: SFO Terminal 2\n\nFare               $28.90\nTaxes & Fees        $3.50\nTotal              $32.40\n\nPaid with Visa\n",
     "extraction_confidence": 0.95,
     "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
     "status": "matched",
+    "approval_status": "pending",
     "matched_expense_id": "exp-002",
     "matched_project_id": "prj-alpha",
+    "department_id": "dept-consulting",
     "match_score": 0.965,
     "match_confidence": "high",
     "match_reasons": [
-      "amount exact/near ($32.40)",
+      "amount exact/near (USD 32.40)",
       "same or adjacent date",
       "merchant match (Uber)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:42:19.662Z",
-    "updated_at": "2026-12-24T06:42:19.665Z",
+    "score_breakdown": {
+      "amount": 1,
+      "date": 1,
+      "merchant": 1,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Uber",
+        "transaction_date": "2026-12-19",
+        "total_amount": "32.40",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
     "tags": [
       "normalized",
-      "channel:unknown"
+      "channel:paper_scan"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "2fdf100c-f005-4600-85c9-118a0f403ca3",
-    "source_channel": "unknown",
+    "id": "00c0fe88-908d-4fee-bbe3-b7bdaa31f348",
+    "source_channel": "pdf_upload",
     "original_filename": "pdf_staples.txt",
     "original_path": "/app/applet/demo/sample_receipts/pdf_staples.txt",
+    "canonical_filename": "2026-12-23_staples_112.99_pdf-upload_BETA.txt",
+    "ledger_folder": "ledger/2026/12/BETA",
     "merchant": "Staples",
     "merchant_normalized": "staples",
     "transaction_date": "2026-12-23",
@@ -89,38 +182,99 @@
       "amount": "112.99",
       "currency": "USD"
     },
-    "tax": null,
-    "subtotal": null,
+    "tax": {
+      "amount": "0.00",
+      "currency": "USD"
+    },
+    "subtotal": {
+      "amount": "112.99",
+      "currency": "USD"
+    },
+    "payment_method": null,
+    "transaction_ref": "INV-4821",
+    "category": "Supplies",
     "currency": "USD",
-    "line_items": [],
-    "raw_text": "STAPLES\nStore #4821\n\nDate: Dec 23, 2026\n\nItem                  Qty    Price\nPrinter Paper 5pk      2    $24.99\nUSB-C Hub              1    $49.99\nDesk Organizer         1    $13.02\n\nSubtotal                    $112.99\nTax                           $0.00\nTOTAL                       $112.99\n",
+    "language": "en",
+    "is_refund": false,
+    "line_items": [
+      {
+        "description": "Printer Paper 5pk",
+        "amount": "24.99"
+      },
+      {
+        "description": "USB-C Hub",
+        "amount": "49.99"
+      },
+      {
+        "description": "Desk Organizer",
+        "amount": "13.02"
+      }
+    ],
+    "raw_text": "STAPLES\nInvoice #INV-4821\n\nDate: Dec 23, 2026\n\nItem                  Qty    Price\nPrinter Paper 5pk      2    $24.99\nUSB-C Hub              1    $49.99\nDesk Organizer         1    $13.02\n\nSubtotal                    $112.99\nTax                           $0.00\nTOTAL                       $112.99\n",
     "extraction_confidence": 0.95,
     "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
     "status": "matched",
+    "approval_status": "pending",
     "matched_expense_id": "exp-003",
     "matched_project_id": "prj-beta",
-    "match_score": 0.965,
+    "department_id": "dept-ops",
+    "match_score": 1,
     "match_confidence": "high",
     "match_reasons": [
-      "amount exact/near ($112.99)",
+      "amount exact/near (USD 112.99)",
       "same or adjacent date",
       "merchant match (Staples)",
-      "project affinity"
+      "project affinity",
+      "reference match (INV-4821)"
     ],
-    "created_at": "2026-12-24T06:42:19.663Z",
-    "updated_at": "2026-12-24T06:42:19.666Z",
+    "score_breakdown": {
+      "amount": 1,
+      "date": 1,
+      "merchant": 1,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Staples",
+        "transaction_date": "2026-12-23",
+        "total_amount": "112.99",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
     "tags": [
       "normalized",
-      "channel:unknown"
+      "channel:pdf_upload"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "f040fb46-97bd-4173-82b2-f91d436af519",
-    "source_channel": "unknown",
+    "id": "d9386a3b-8f54-41ca-9c22-32d46bb48c8f",
+    "source_channel": "mobile_photo",
     "original_filename": "photo_starbucks.txt",
     "original_path": "/app/applet/demo/sample_receipts/photo_starbucks.txt",
+    "canonical_filename": "2026-12-21_starbucks_14.50_mobile-photo_BETA.txt",
+    "ledger_folder": "ledger/2026/12/BETA",
     "merchant": "Starbucks Coffee",
     "merchant_normalized": "starbucks",
     "transaction_date": "2026-12-21",
@@ -128,40 +282,97 @@
       "amount": "14.50",
       "currency": "USD"
     },
-    "tax": null,
+    "tax": {
+      "amount": "2.35",
+      "currency": "USD"
+    },
     "subtotal": null,
+    "payment_method": null,
+    "transaction_ref": null,
+    "category": "Meals",
     "currency": "USD",
-    "line_items": [],
+    "language": "en",
+    "is_refund": false,
+    "line_items": [
+      {
+        "description": "Grande Latte",
+        "amount": "5.75"
+      },
+      {
+        "description": "Croissant",
+        "amount": "3.95"
+      },
+      {
+        "description": "Bottled Water",
+        "amount": "2.45"
+      }
+    ],
     "raw_text": "Starbucks Coffee\n#4829\n\n12/21/26\nGrande Latte          $5.75\nCroissant             $3.95\nBottled Water         $2.45\nTax                   $2.35\nTOTAL                $14.50\n\nThank you!\n",
     "extraction_confidence": 0.95,
     "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
     "status": "matched",
+    "approval_status": "pending",
     "matched_expense_id": "exp-004",
     "matched_project_id": "prj-beta",
+    "department_id": "dept-ops",
     "match_score": 0.965,
     "match_confidence": "high",
     "match_reasons": [
-      "amount exact/near ($14.50)",
+      "amount exact/near (USD 14.50)",
       "same or adjacent date",
       "merchant match (Starbucks)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:42:19.663Z",
-    "updated_at": "2026-12-24T06:42:19.666Z",
+    "score_breakdown": {
+      "amount": 1,
+      "date": 1,
+      "merchant": 1,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Starbucks Coffee",
+        "transaction_date": "2026-12-21",
+        "total_amount": "14.50",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
     "tags": [
       "normalized",
-      "channel:unknown"
+      "channel:mobile_photo"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "ecd7c736-a979-418d-a9e0-dde1d98256e8",
-    "source_channel": "unknown",
+    "id": "a7a667bc-c681-44d0-adf2-ec704b4ccbca",
+    "source_channel": "email_attachment",
     "original_filename": "email_aws.txt",
     "original_path": "/app/applet/demo/sample_receipts/email_aws.txt",
+    "canonical_filename": "2026-12-17_aws_249.00_email-attachment_GAMMA.txt",
+    "ledger_folder": "ledger/2026/12/GAMMA",
     "merchant": "Amazon Web Services Inc.",
-    "merchant_normalized": "amazon web services inc",
+    "merchant_normalized": "aws",
     "transaction_date": "2026-12-17",
     "total": {
       "amount": "249.00",
@@ -169,36 +380,90 @@
     },
     "tax": null,
     "subtotal": null,
+    "payment_method": null,
+    "transaction_ref": "Invoice",
+    "category": "Software",
     "currency": "USD",
-    "line_items": [],
+    "language": "en",
+    "is_refund": false,
+    "line_items": [
+      {
+        "description": "EC2 Compute",
+        "amount": "180.00"
+      },
+      {
+        "description": "S3 Storage",
+        "amount": "45.00"
+      },
+      {
+        "description": "Data Transfer",
+        "amount": "24.00"
+      }
+    ],
     "raw_text": "Amazon Web Services, Inc.\nInvoice\n\nInvoice Date: 17/12/2026\nAccount: 1234-5678-9012\n\nService Period Charges\nEC2 Compute               $180.00\nS3 Storage                 $45.00\nData Transfer              $24.00\n\nTotal Amount Due         $249.00 USD\n",
     "extraction_confidence": 0.95,
     "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
     "status": "matched",
+    "approval_status": "pending",
     "matched_expense_id": "exp-005",
     "matched_project_id": "prj-gamma",
+    "department_id": "dept-eng",
     "match_score": 0.965,
     "match_confidence": "high",
     "match_reasons": [
-      "amount exact/near ($249.00)",
+      "amount exact/near (USD 249.00)",
       "same or adjacent date",
       "merchant match (Amazon Web Services)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:42:19.663Z",
-    "updated_at": "2026-12-24T06:42:19.667Z",
+    "score_breakdown": {
+      "amount": 1,
+      "date": 1,
+      "merchant": 1,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Amazon Web Services Inc.",
+        "transaction_date": "2026-12-17",
+        "total_amount": "249.00",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
     "tags": [
       "normalized",
-      "channel:unknown"
+      "channel:email_attachment"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   },
   {
-    "id": "32a4633d-73c2-4bd7-ba37-2ce5b992f7fe",
+    "id": "f641a165-9ee7-4245-8251-8acf99161dea",
     "source_channel": "unknown",
     "original_filename": "noise_unmatched.txt",
     "original_path": "/app/applet/demo/sample_receipts/noise_unmatched.txt",
+    "canonical_filename": "2026-12-24_screwdriver-set_19.99_unknown_UNASSIGNED.txt",
+    "ledger_folder": "ledger/2026/12/UNASSIGNED",
     "merchant": "Screwdriver Set",
     "merchant_normalized": "screwdriver set",
     "transaction_date": "2026-12-24",
@@ -208,27 +473,317 @@
     },
     "tax": null,
     "subtotal": null,
+    "payment_method": "Cash",
+    "transaction_ref": null,
+    "category": "Supplies",
     "currency": "USD",
+    "language": "en",
+    "is_refund": false,
     "line_items": [],
     "raw_text": "RANDOM HARDWARE STORE\n12/24/2026\nScrewdriver set\nTOTAL $19.99\nCash\n",
     "extraction_confidence": 0.95,
     "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
     "status": "unmatched",
+    "approval_status": "pending",
     "matched_expense_id": null,
     "matched_project_id": null,
+    "department_id": null,
     "match_score": 0.29,
     "match_confidence": "none",
     "match_reasons": [
       "same or adjacent date",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:42:19.663Z",
-    "updated_at": "2026-12-24T06:42:19.667Z",
+    "score_breakdown": {
+      "amount": 0,
+      "date": 0.9,
+      "merchant": 0.2,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Screwdriver Set",
+        "transaction_date": "2026-12-24",
+        "total_amount": "19.99",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
+  },
+  {
+    "id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+    "source_channel": "email_attachment",
+    "original_filename": "email_eu_hotel_facture.txt",
+    "original_path": "/app/applet/demo/sample_receipts/email_eu_hotel_facture.txt",
+    "canonical_filename": "2026-12-20_hotel-lumiere-paris_181.50_email-attachment_UNASSIGNED.txt",
+    "ledger_folder": "ledger/2026/12/UNASSIGNED",
+    "merchant": "Hotel Lumiere Paris",
+    "merchant_normalized": "hotel lumiere paris",
+    "transaction_date": "2026-12-20",
+    "total": {
+      "amount": "181.50",
+      "currency": "EUR"
+    },
+    "tax": {
+      "amount": "16.50",
+      "currency": "EUR"
+    },
+    "subtotal": {
+      "amount": "165.00",
+      "currency": "EUR"
+    },
+    "payment_method": null,
+    "transaction_ref": "FR-2091",
+    "category": "Lodging",
+    "currency": "EUR",
+    "language": "fr",
+    "is_refund": false,
+    "line_items": [],
+    "raw_text": "Hotel Lumiere Paris\nFacture #FR-2091\n\nDate: 12/20/2026\nSous-total            €165.00\nTVA                    €16.50\nTotal                 €181.50 EUR\n",
+    "extraction_confidence": 0.95,
+    "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
+    "status": "unmatched",
+    "approval_status": "pending",
+    "matched_expense_id": null,
+    "matched_project_id": null,
+    "department_id": null,
+    "match_score": 0.1788,
+    "match_confidence": "none",
+    "match_reasons": [
+      "same or adjacent date",
+      "project affinity",
+      "currency mismatch (EUR vs USD)"
+    ],
+    "score_breakdown": {
+      "amount": 0,
+      "date": 0.9,
+      "merchant": 0.475,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Hotel Lumiere Paris",
+        "transaction_date": "2026-12-20",
+        "total_amount": "181.50",
+        "currency": "EUR",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.940Z",
+    "tags": [
+      "normalized",
+      "channel:email_attachment"
+    ],
+    "notes": null,
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
+  },
+  {
+    "id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+    "source_channel": "pdf_upload",
+    "original_filename": "pdf_refund_delta.txt",
+    "original_path": "/app/applet/demo/sample_receipts/pdf_refund_delta.txt",
+    "canonical_filename": "2026-12-18_delta-airlines_85.00_pdf-upload_UNASSIGNED.txt",
+    "ledger_folder": "ledger/2026/12/UNASSIGNED",
+    "merchant": "Delta Air Lines",
+    "merchant_normalized": "delta airlines",
+    "transaction_date": "2026-12-18",
+    "total": {
+      "amount": "85.00",
+      "currency": "USD"
+    },
+    "tax": null,
+    "subtotal": null,
+    "payment_method": "Credit",
+    "transaction_ref": "DL-7741",
+    "category": "Travel",
+    "currency": "USD",
+    "language": "en",
+    "is_refund": true,
+    "line_items": [],
+    "raw_text": "Delta Air Lines\nCredit Memo / Refund\nConfirmation #DL-7741\n\nDate: 2026-12-18\nTicket adjustment\nTotal Refund          $85.00\n",
+    "extraction_confidence": 0.95,
+    "extraction_method": "plaintext",
+    "document_quality_score": 100,
+    "document_quality_notes": [],
+    "page_count": 1,
+    "image_preview_url": null,
+    "status": "unmatched",
+    "approval_status": "pending",
+    "matched_expense_id": null,
+    "matched_project_id": null,
+    "department_id": null,
+    "match_score": 0.3248,
+    "match_confidence": "none",
+    "match_reasons": [
+      "same or adjacent date",
+      "project affinity",
+      "refund/credit memo flagged for review"
+    ],
+    "score_breakdown": {
+      "amount": 0,
+      "date": 0.9,
+      "merchant": 0.339,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Delta Air Lines",
+        "transaction_date": "2026-12-18",
+        "total_amount": "85.00",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.941Z",
+    "tags": [
+      "normalized",
+      "channel:pdf_upload",
+      "refund"
+    ],
+    "notes": null,
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
+  },
+  {
+    "id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+    "source_channel": "paper_scan",
+    "original_filename": "scan_math_variance.txt",
+    "original_path": "/app/applet/demo/sample_receipts/scan_math_variance.txt",
+    "canonical_filename": "2026-12-22_summit-catering-co_165.00_paper-scan_UNASSIGNED.txt",
+    "ledger_folder": "ledger/2026/12/UNASSIGNED",
+    "merchant": "Summit Catering Co",
+    "merchant_normalized": "summit catering co",
+    "transaction_date": "2026-12-22",
+    "total": {
+      "amount": "165.00",
+      "currency": "USD"
+    },
+    "tax": {
+      "amount": "12.00",
+      "currency": "USD"
+    },
+    "subtotal": {
+      "amount": "120.00",
+      "currency": "USD"
+    },
+    "payment_method": "Visa ••8891",
+    "transaction_ref": null,
+    "category": "General",
+    "currency": "USD",
+    "language": "en",
+    "is_refund": false,
+    "line_items": [],
+    "raw_text": "Summit Catering Co\n12/22/2026\nSubtotal          $120.00\nTax                $12.00\nTOTAL             $165.00\nVisa ****8891\n",
+    "extraction_confidence": 0.95,
+    "extraction_method": "plaintext",
+    "document_quality_score": 85,
+    "document_quality_notes": [
+      "Subtotal ($120.00) + tax ($12.00) != total ($165.00)"
+    ],
+    "page_count": 1,
+    "image_preview_url": null,
+    "status": "unmatched",
+    "approval_status": "pending",
+    "matched_expense_id": null,
+    "matched_project_id": null,
+    "department_id": null,
+    "match_score": 0.3244,
+    "match_confidence": "none",
+    "match_reasons": [
+      "same or adjacent date",
+      "project affinity"
+    ],
+    "score_breakdown": {
+      "amount": 0,
+      "date": 1,
+      "merchant": 0.237,
+      "project": 0.3,
+      "weights": {
+        "amount": 0.45,
+        "date": 0.25,
+        "merchant": 0.25,
+        "project": 0.05
+      }
+    },
+    "duplicate_of": null,
+    "manual_override": false,
+    "version_history": [
+      {
+        "version": 1,
+        "timestamp": "2026-12-24T07:20:15.939Z",
+        "actor": "System Normalizer",
+        "reason": "Ingested via plaintext",
+        "merchant": "Summit Catering Co",
+        "transaction_date": "2026-12-22",
+        "total_amount": "165.00",
+        "currency": "USD",
+        "status": "normalized",
+        "matched_expense_id": null
+      }
+    ],
+    "created_at": "2026-12-24T07:20:15.939Z",
+    "updated_at": "2026-12-24T07:20:15.941Z",
+    "tags": [
+      "normalized",
+      "channel:paper_scan"
+    ],
+    "notes": null,
+    "brand": "Cloud Dynasty · ReceiptFlow Infinity"
   }
 ]

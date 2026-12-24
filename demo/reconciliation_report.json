@@ -1,87 +1,151 @@
 {
-  "run_id": "64f18b0a-6d73-4d1e-a9ec-eb415efdb8ba",
-  "started_at": "2026-12-24T06:42:19.663Z",
-  "finished_at": "2026-12-24T06:42:19.668Z",
-  "receipts_processed": 6,
+  "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
+  "started_at": "2026-12-24T07:20:15.940Z",
+  "finished_at": "2026-12-24T07:20:15.941Z",
+  "receipts_processed": 9,
   "matched": 5,
   "partial": 0,
-  "unmatched": 1,
+  "unmatched": 4,
+  "verified": 0,
+  "rejected": 0,
+  "duplicates": 0,
   "high_confidence": 5,
   "medium_confidence": 0,
   "low_confidence": 0,
   "results": [
     {
-      "receipt_id": "d37a3fad-8a24-469a-ba4c-5b2ab5f0db6a",
+      "receipt_id": "103e4874-5b11-4949-a41f-96f7d58fe521",
       "expense_id": "exp-001",
       "project_id": "prj-alpha",
       "score": 0.965,
       "confidence": "high",
       "reasons": [
-        "amount exact/near ($48.75)",
+        "amount exact/near (USD 48.75)",
         "same or adjacent date",
         "merchant match (Olive Garden)",
         "project affinity"
       ],
-      "suggested_action": "auto_accept"
+      "suggested_action": "auto_accept",
+      "breakdown": {
+        "amount": 1,
+        "date": 1,
+        "merchant": 1,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
     },
     {
-      "receipt_id": "3141a783-7ed1-4b82-86c3-dcf99c098e75",
+      "receipt_id": "2c414236-72de-411a-969b-b78dfb103788",
       "expense_id": "exp-002",
       "project_id": "prj-alpha",
       "score": 0.965,
       "confidence": "high",
       "reasons": [
-        "amount exact/near ($32.40)",
+        "amount exact/near (USD 32.40)",
         "same or adjacent date",
         "merchant match (Uber)",
         "project affinity"
       ],
-      "suggested_action": "auto_accept"
+      "suggested_action": "auto_accept",
+      "breakdown": {
+        "amount": 1,
+        "date": 1,
+        "merchant": 1,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
     },
     {
-      "receipt_id": "2fdf100c-f005-4600-85c9-118a0f403ca3",
+      "receipt_id": "00c0fe88-908d-4fee-bbe3-b7bdaa31f348",
       "expense_id": "exp-003",
       "project_id": "prj-beta",
-      "score": 0.965,
+      "score": 1,
       "confidence": "high",
       "reasons": [
-        "amount exact/near ($112.99)",
+        "amount exact/near (USD 112.99)",
         "same or adjacent date",
         "merchant match (Staples)",
-        "project affinity"
+        "project affinity",
+        "reference match (INV-4821)"
       ],
-      "suggested_action": "auto_accept"
+      "suggested_action": "auto_accept",
+      "breakdown": {
+        "amount": 1,
+        "date": 1,
+        "merchant": 1,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
     },
     {
-      "receipt_id": "f040fb46-97bd-4173-82b2-f91d436af519",
+      "receipt_id": "d9386a3b-8f54-41ca-9c22-32d46bb48c8f",
       "expense_id": "exp-004",
       "project_id": "prj-beta",
       "score": 0.965,
       "confidence": "high",
       "reasons": [
-        "amount exact/near ($14.50)",
+        "amount exact/near (USD 14.50)",
         "same or adjacent date",
         "merchant match (Starbucks)",
         "project affinity"
       ],
-      "suggested_action": "auto_accept"
+      "suggested_action": "auto_accept",
+      "breakdown": {
+        "amount": 1,
+        "date": 1,
+        "merchant": 1,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
     },
     {
-      "receipt_id": "ecd7c736-a979-418d-a9e0-dde1d98256e8",
+      "receipt_id": "a7a667bc-c681-44d0-adf2-ec704b4ccbca",
       "expense_id": "exp-005",
       "project_id": "prj-gamma",
       "score": 0.965,
       "confidence": "high",
       "reasons": [
-        "amount exact/near ($249.00)",
+        "amount exact/near (USD 249.00)",
         "same or adjacent date",
         "merchant match (Amazon Web Services)",
         "project affinity"
       ],
-      "suggested_action": "auto_accept"
+      "suggested_action": "auto_accept",
+      "breakdown": {
+        "amount": 1,
+        "date": 1,
+        "merchant": 1,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
     },
     {
-      "receipt_id": "32a4633d-73c2-4bd7-ba37-2ce5b992f7fe",
+      "receipt_id": "f641a165-9ee7-4245-8251-8acf99161dea",
       "expense_id": null,
       "project_id": null,
       "score": 0.29,
@@ -90,8 +154,94 @@
         "same or adjacent date",
         "project affinity"
       ],
-      "suggested_action": "no_match"
+      "suggested_action": "no_match",
+      "breakdown": {
+        "amount": 0,
+        "date": 0.9,
+        "merchant": 0.2,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
+    },
+    {
+      "receipt_id": "fb34b462-d08f-4060-96a6-51ce2d13e0ea",
+      "expense_id": null,
+      "project_id": null,
+      "score": 0.1788,
+      "confidence": "none",
+      "reasons": [
+        "same or adjacent date",
+        "project affinity",
+        "currency mismatch (EUR vs USD)"
+      ],
+      "suggested_action": "no_match",
+      "breakdown": {
+        "amount": 0,
+        "date": 0.9,
+        "merchant": 0.475,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
+    },
+    {
+      "receipt_id": "be678303-67eb-48e0-90dd-2f75bfcfe644",
+      "expense_id": null,
+      "project_id": null,
+      "score": 0.3248,
+      "confidence": "none",
+      "reasons": [
+        "same or adjacent date",
+        "project affinity",
+        "refund/credit memo flagged for review"
+      ],
+      "suggested_action": "no_match",
+      "breakdown": {
+        "amount": 0,
+        "date": 0.9,
+        "merchant": 0.339,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
+    },
+    {
+      "receipt_id": "71c4c4fd-bf72-42ae-9bf8-a06a6964e518",
+      "expense_id": null,
+      "project_id": null,
+      "score": 0.3244,
+      "confidence": "none",
+      "reasons": [
+        "same or adjacent date",
+        "project affinity"
+      ],
+      "suggested_action": "no_match",
+      "breakdown": {
+        "amount": 0,
+        "date": 1,
+        "merchant": 0.237,
+        "project": 0.3,
+        "weights": {
+          "amount": 0.45,
+          "date": 0.25,
+          "merchant": 0.25,
+          "project": 0.05
+        }
+      }
     }
   ],
-  "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
+  "brand": "Cloud Dynasty · ReceiptFlow Infinity"
 }

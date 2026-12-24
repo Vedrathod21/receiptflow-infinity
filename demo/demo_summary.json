@@ -1,10 +1,17 @@
 {
-  "brand": "Cloud Dynasty · ReceiptFlow Reconcile",
-  "receipts_processed": 6,
+  "brand": "Cloud Dynasty · ReceiptFlow Infinity",
+  "receipts_processed": 9,
   "matched_high": 5,
   "partial": 0,
-  "unmatched": 1,
-  "run_id": "64f18b0a-6d73-4d1e-a9ec-eb415efdb8ba",
+  "unmatched": 4,
+  "verified": 0,
+  "rejected": 0,
+  "duplicates": 0,
+  "open_anomalies": 7,
+  "total_receipt_value": "909.13",
+  "reconciled_value": "457.64",
+  "coverage_pct": 71,
+  "run_id": "877b73dd-9b5d-41c2-96c2-0a07198fb6bb",
   "artifacts": {
     "normalized_receipts": "demo/normalized_receipts.json",
     "report": "demo/reconciliation_report.json",
@@ -13,6 +20,8 @@
   "per_receipt": [
     {
       "file": "mobile_photo_olive.txt",
+      "canonical_filename": "2026-12-22_olive-garden_48.75_mobile-photo_ALPHA.txt",
+      "ledger_folder": "ledger/2026/12/ALPHA",
       "merchant": "Olive Garden",
       "total": "48.75",
       "date": "2026-12-22",
@@ -21,7 +30,7 @@
       "confidence": "high",
       "matched_expense": "exp-001",
       "reasons": [
-        "amount exact/near ($48.75)",
+        "amount exact/near (USD 48.75)",
         "same or adjacent date",
         "merchant match (Olive Garden)",
         "project affinity"
@@ -29,6 +38,8 @@
     },
     {
       "file": "scan_uber.txt",
+      "canonical_filename": "2026-12-19_uber_32.40_paper-scan_ALPHA.txt",
+      "ledger_folder": "ledger/2026/12/ALPHA",
       "merchant": "Uber",
       "total": "32.40",
       "date": "2026-12-19",
@@ -37,7 +48,7 @@
       "confidence": "high",
       "matched_expense": "exp-002",
       "reasons": [
-        "amount exact/near ($32.40)",
+        "amount exact/near (USD 32.40)",
         "same or adjacent date",
         "merchant match (Uber)",
         "project affinity"
@@ -45,22 +56,27 @@
     },
     {
       "file": "pdf_staples.txt",
+      "canonical_filename": "2026-12-23_staples_112.99_pdf-upload_BETA.txt",
+      "ledger_folder": "ledger/2026/12/BETA",
       "merchant": "Staples",
       "total": "112.99",
       "date": "2026-12-23",
       "status": "matched",
-      "score": 0.965,
+      "score": 1,
       "confidence": "high",
       "matched_expense": "exp-003",
       "reasons": [
-        "amount exact/near ($112.99)",
+        "amount exact/near (USD 112.99)",
         "same or adjacent date",
         "merchant match (Staples)",
-        "project affinity"
+        "project affinity",
+        "reference match (INV-4821)"
       ]
     },
     {
       "file": "photo_starbucks.txt",
+      "canonical_filename": "2026-12-21_starbucks_14.50_mobile-photo_BETA.txt",
+      "ledger_folder": "ledger/2026/12/BETA",
       "merchant": "Starbucks Coffee",
       "total": "14.50",
       "date": "2026-12-21",
@@ -69,7 +85,7 @@
       "confidence": "high",
       "matched_expense": "exp-004",
       "reasons": [
-        "amount exact/near ($14.50)",
+        "amount exact/near (USD 14.50)",
         "same or adjacent date",
         "merchant match (Starbucks)",
         "project affinity"
@@ -77,6 +93,8 @@
     },
     {
       "file": "email_aws.txt",
+      "canonical_filename": "2026-12-17_aws_249.00_email-attachment_GAMMA.txt",
+      "ledger_folder": "ledger/2026/12/GAMMA",
       "merchant": "Amazon Web Services Inc.",
       "total": "249.00",
       "date": "2026-12-17",
@@ -85,7 +103,7 @@
       "confidence": "high",
       "matched_expense": "exp-005",
       "reasons": [
-        "amount exact/near ($249.00)",
+        "amount exact/near (USD 249.00)",
         "same or adjacent date",
         "merchant match (Amazon Web Services)",
         "project affinity"
@@ -93,11 +111,63 @@
     },
     {
       "file": "noise_unmatched.txt",
+      "canonical_filename": "2026-12-24_screwdriver-set_19.99_unknown_UNASSIGNED.txt",
+      "ledger_folder": "ledger/2026/12/UNASSIGNED",
       "merchant": "Screwdriver Set",
       "total": "19.99",
       "date": "2026-12-24",
       "status": "unmatched",
       "score": 0.29,
+      "confidence": "none",
+      "matched_expense": null,
+      "reasons": [
+        "same or adjacent date",
+        "project affinity"
+      ]
+    },
+    {
+      "file": "email_eu_hotel_facture.txt",
+      "canonical_filename": "2026-12-20_hotel-lumiere-paris_181.50_email-attachment_UNASSIGNED.txt",
+      "ledger_folder": "ledger/2026/12/UNASSIGNED",
+      "merchant": "Hotel Lumiere Paris",
+      "total": "181.50",
+      "date": "2026-12-20",
+      "status": "unmatched",
+      "score": 0.1788,
+      "confidence": "none",
+      "matched_expense": null,
+      "reasons": [
+        "same or adjacent date",
+        "project affinity",
+        "currency mismatch (EUR vs USD)"
+      ]
+    },
+    {
+      "file": "pdf_refund_delta.txt",
+      "canonical_filename": "2026-12-18_delta-airlines_85.00_pdf-upload_UNASSIGNED.txt",
+      "ledger_folder": "ledger/2026/12/UNASSIGNED",
+      "merchant": "Delta Air Lines",
+      "total": "85.00",
+      "date": "2026-12-18",
+      "status": "unmatched",
+      "score": 0.3248,
+      "confidence": "none",
+      "matched_expense": null,
+      "reasons": [
+        "same or adjacent date",
+        "project affinity",
+        "refund/credit memo flagged for review"
+      ]
+    },
+    {
+      "file": "scan_math_variance.txt",
+      "canonical_filename": "2026-12-22_summit-catering-co_165.00_paper-scan_UNASSIGNED.txt",
+      "ledger_folder": "ledger/2026/12/UNASSIGNED",
+      "merchant": "Summit Catering Co",
+      "total": "165.00",
+      "date": "2026-12-22",
+      "status": "unmatched",
+      "score": 0.3244,
       "confidence": "none",
       "matched_expense": null,
       "reasons": [

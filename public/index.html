@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -16,713 +16,1541 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <style>
-      :root {
-        --bg: #030509;
-        --surface: #0b1019;
-        --surface-elevated: #111827;
-        --border: rgba(200, 169, 107, 0.22);
-        --border-subtle: rgba(217, 224, 232, 0.12);
-        --gold: #c8a96b;
-        --gold-dim: rgba(200, 169, 107, 0.14);
+      :root,
+      html[data-theme="dark"] {
+        /* Cloud Dynasty Permanent Design Tokens */
+        --cd-black: #030509;
+        --cd-midnight: #080f1d;
+        --cd-surface: #101827;
+        --cd-ivory: #f4f3ef;
+        --cd-muted: #929cab;
+        --cd-silver: #d9e0e8;
+        --cd-platinum: #aab7c8;
+        --cd-gold: #c8a96b;
+        --cd-blue: #315d91;
+        --cd-violet: #6550a0;
+        --cd-border: #252f3d;
+        --cd-heading: "Cormorant Garamond", Georgia, serif;
+        --cd-display: "Instrument Serif", Georgia, serif;
+        --cd-body: "Manrope", system-ui, -apple-system, sans-serif;
+        --cd-label: "IBM Plex Mono", monospace;
+        --cd-radius: 14px;
+        --cd-transition: 350ms ease;
+        --cd-shadow: 0 20px 60px rgba(0, 0, 0, 0.34);
+
+        /* Active Semantic Tokens */
+        --canvas: var(--cd-black);
+        --surface: rgba(8, 15, 29, 0.84);
+        --surface-solid: #080f1d;
+        --surface-hover: #101827;
+        --surface-input: #050a14;
+        --border: rgba(170, 183, 200, 0.16);
+        --border-strong: rgba(200, 169, 107, 0.44);
+        --gold: var(--cd-gold);
+        --gold-ink: #030509;
+        --gold-soft: rgba(200, 169, 107, 0.12);
+        --blue: #5282be;
+        --violet: var(--cd-violet);
+        --silver: var(--cd-silver);
+        --text-bright: var(--cd-ivory);
+        --muted: var(--cd-muted);
+        --ok: #54b28d;
+        --warn: #dfb056;
+        --bad: #e07a7a;
+        --bar-bg: rgba(217, 224, 232, 0.09);
+        --table-head: rgba(3, 5, 9, 0.38);
+        --backdrop: rgba(3, 5, 9, 0.72);
+        --sidebar-w: 256px;
+        --ambient:
+          radial-gradient(ellipse 68% 42% at 14% 0%, rgba(49, 93, 145, 0.16), transparent 64%),
+          radial-gradient(ellipse 52% 38% at 92% 4%, rgba(101, 80, 160, 0.11), transparent 62%),
+          linear-gradient(180deg, #030509 0%, #050a14 100%);
+      }
+
+      /* The Light Realm — Eternal Ivory Dimension */
+      html[data-theme="light"] {
+        --canvas: #f4f3ef;
+        --surface: rgba(255, 255, 255, 0.9);
+        --surface-solid: #ffffff;
+        --surface-hover: #eceae3;
+        --surface-input: #faf9f6;
+        --border: rgba(8, 15, 29, 0.12);
+        --border-strong: rgba(143, 110, 43, 0.45);
+        --gold: #8c6a28;
+        --gold-ink: #ffffff;
+        --gold-soft: rgba(140, 106, 40, 0.11);
         --blue: #315d91;
-        --blue-bright: #5e8cc4;
-        --silver: #d9e0e8;
-        --muted: #8b98a8;
-        --ok: #4ea885;
-        --warn: #d4a44d;
-        --none: #8b98a8;
+        --violet: #5a4690;
+        --silver: #1a2433;
+        --text-bright: #080f1d;
+        --muted: #505e70;
+        --ok: #15803d;
+        --warn: #b45309;
+        --bad: #b91c1c;
+        --bar-bg: rgba(8, 15, 29, 0.08);
+        --table-head: rgba(8, 15, 29, 0.035);
+        --backdrop: rgba(8, 15, 29, 0.44);
+        --ambient:
+          radial-gradient(ellipse 70% 42% at 15% 0%, rgba(49, 93, 145, 0.06), transparent 65%),
+          radial-gradient(ellipse 50% 34% at 90% 8%, rgba(200, 169, 107, 0.08), transparent 60%),
+          linear-gradient(180deg, #f4f3ef 0%, #eceae3 100%);
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      *, *::before, *::after { box-sizing: border-box; }
 
-      body {
+      html, body {
         margin: 0;
-        min-height: 100vh;
-        background:
-          radial-gradient(circle at top right, rgba(49, 93, 145, 0.18), transparent 45%),
-          radial-gradient(circle at top left, rgba(200, 169, 107, 0.08), transparent 40%),
-          var(--bg);
+        padding: 0;
+        min-height: 100%;
+        background: var(--canvas);
+        background-image: var(--ambient);
+        background-attachment: fixed;
         color: var(--silver);
-        font-family: "Manrope", system-ui, -apple-system, sans-serif;
-        line-height: 1.5;
+        font-family: var(--cd-body);
+        font-size: 14px;
+        line-height: 1.52;
+        -webkit-font-smoothing: antialiased;
       }
 
-      .container {
-        max-width: 1120px;
-        margin: 0 auto;
-        padding: 32px 24px 64px;
+      /* Celestial Scroll Progress Indicator */
+      .cd-scroll-progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 0%;
+        background: linear-gradient(90deg, var(--cd-blue), var(--cd-silver), var(--cd-gold));
+        z-index: 90;
+        pointer-events: none;
+        transition: width 120ms linear;
       }
 
-      header {
+      button, input, select, textarea { font-family: inherit; color: inherit; }
+      button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      .app-shell { display: flex; min-height: 100vh; width: 100%; }
+
+      /* Sidebar — Midnight Glass */
+      .sidebar {
+        width: var(--sidebar-w);
+        flex-shrink: 0;
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        padding: 22px 14px 18px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+      }
+
+      .brand-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 2px 10px 18px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid var(--border);
+        text-decoration: none;
+      }
+      .cd-emblem {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+      }
+      .brand-stack { display: flex; flex-direction: column; min-width: 0; }
+      .brand-mark {
+        font-family: var(--cd-heading);
+        font-size: 21px;
+        font-weight: 700;
+        color: var(--text-bright);
+        letter-spacing: 0.04em;
+        line-height: 1.05;
+        white-space: nowrap;
+      }
+      .brand-sub {
+        font-family: var(--cd-label);
+        font-size: 9.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-top: 2px;
+        white-space: nowrap;
+      }
+
+      .nav-list { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+
+      .nav-item {
+        appearance: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 9px 12px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        font-size: 13.5px;
+        font-weight: 500;
+        text-align: left;
+        cursor: pointer;
+        white-space: nowrap;
+        position: relative;
+        transition: background 220ms ease, color 220ms ease, border-color 220ms ease;
+      }
+      .nav-item:hover { background: var(--surface-hover); color: var(--text-bright); }
+      .nav-item.active {
+        background: var(--gold-soft);
+        border-color: rgba(200, 169, 107, 0.25);
+        color: var(--gold);
+        font-weight: 600;
+      }
+
+      .nav-count {
+        font-family: var(--cd-label);
+        font-size: 11px;
+        font-variant-numeric: tabular-nums;
+        color: var(--muted);
+      }
+      .nav-item.active .nav-count { color: var(--gold); }
+      .nav-count.alert { color: var(--bad); font-weight: 600; }
+
+      .sidebar-foot {
+        border-top: 1px solid var(--border);
+        padding: 14px 10px 0;
+        margin-top: 16px;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .sidebar-foot strong {
+        display: block;
+        font-family: var(--cd-heading);
+        font-size: 14px;
+        letter-spacing: 0.12em;
+        color: var(--text-bright);
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+      .sidebar-foot em {
+        font-family: var(--cd-display);
+        font-style: italic;
+        font-size: 13px;
+        color: var(--gold);
+      }
+
+      /* Topbar — Transparent Midnight Glass */
+      .main-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+      .topbar {
+        height: 60px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 0 26px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
+
+      .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+      .mobile-menu-btn {
+        display: none;
+        appearance: none;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 6px 10px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .breadcrumb strong { color: var(--text-bright); font-weight: 600; }
+
+      .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+      /* Buttons — Prestige Gold & Metallic Platinum Outline */
+      .btn {
+        appearance: none;
+        border: 1px solid var(--gold);
+        background: var(--gold);
+        color: var(--gold-ink);
+        padding: 7px 15px;
+        min-height: 36px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: transform 200ms ease, opacity 200ms ease, border-color 200ms ease, background 200ms ease;
+      }
+      .btn:hover:not(:disabled) { opacity: 0.92; transform: translateY(-1px); }
+      .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+      .btn-secondary {
+        background: linear-gradient(135deg, rgba(170, 183, 200, 0.08), rgba(49, 93, 145, 0.06));
+        border: 1px solid rgba(170, 183, 200, 0.28);
+        color: var(--silver);
+      }
+      .btn-secondary:hover:not(:disabled) {
+        background: linear-gradient(135deg, rgba(200, 169, 107, 0.12), rgba(49, 93, 145, 0.12));
+        border-color: var(--border-strong);
+        color: var(--text-bright);
+        opacity: 1;
+      }
+
+      .btn-quiet {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 6px 10px;
+        min-height: 32px;
+        font-size: 12.5px;
+      }
+      .btn-quiet:hover:not(:disabled) { color: var(--text-bright); background: var(--surface-hover); opacity: 1; transform: none; }
+
+      .btn-danger {
+        background: transparent;
+        border: 1px solid rgba(224, 122, 122, 0.45);
+        color: var(--bad);
+      }
+      .btn-danger:hover:not(:disabled) { background: rgba(224, 122, 122, 0.12); opacity: 1; }
+
+      /* Content */
+      .viewport { padding: 28px 32px 64px; max-width: 1440px; width: 100%; margin: 0 auto; }
+
+      .view-header {
         display: flex;
         flex-wrap: wrap;
         align-items: flex-end;
         justify-content: space-between;
         gap: 16px;
-        padding-bottom: 24px;
-        border-bottom: 1px solid var(--border);
-        margin-bottom: 28px;
+        margin-bottom: 24px;
       }
-
-      .eyebrow {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11px;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        color: var(--gold);
-        margin-bottom: 6px;
-      }
-
-      h1 {
-        font-family: "Cormorant Garamond", Georgia, serif;
-        font-size: 40px;
-        font-weight: 700;
-        line-height: 1.05;
+      .view-title {
+        font-family: var(--cd-heading);
+        font-size: 38px;
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: -0.01em;
         margin: 0;
-        color: #f4f7fa;
+        color: var(--text-bright);
+        text-wrap: balance;
       }
+      .view-subtitle { margin: 6px 0 0; color: var(--muted); font-size: 13.5px; max-width: 72ch; }
 
-      .subtitle {
-        margin: 8px 0 0;
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .tabs {
-        display: flex;
-        gap: 8px;
-        margin-bottom: 24px;
-        border-bottom: 1px solid var(--border-subtle);
-      }
-
-      .tab {
-        appearance: none;
-        background: transparent;
-        border: none;
-        border-bottom: 2px solid transparent;
-        color: var(--muted);
-        padding: 10px 16px;
-        font-family: "Manrope", sans-serif;
-        font-size: 14px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: color 0.15s ease, border-color 0.15s ease;
-      }
-
-      .tab:hover {
+      .notice {
+        padding: 11px 16px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
         color: var(--silver);
-      }
-
-      .tab.active {
-        color: var(--gold);
-        border-bottom-color: var(--gold);
-      }
-
-      .btn {
-        appearance: none;
-        border: 1px solid var(--gold);
-        background: var(--gold-dim);
-        color: #f4ead4;
-        padding: 10px 18px;
-        font-family: "Manrope", sans-serif;
         font-size: 13px;
-        font-weight: 600;
-        border-radius: 6px;
-        cursor: pointer;
-        transition: background 0.15s ease, transform 0.1s ease;
-      }
-
-      .btn:hover:not(:disabled) {
-        background: rgba(200, 169, 107, 0.25);
-      }
-
-      .btn:disabled {
-        opacity: 0.55;
-        cursor: wait;
-      }
-
-      .btn-secondary {
-        border-color: var(--border-subtle);
-        background: rgba(217, 224, 232, 0.06);
-        color: var(--silver);
-      }
-
-      .btn-secondary:hover:not(:disabled) {
-        background: rgba(217, 224, 232, 0.12);
-      }
-
-      .kpis {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-        gap: 14px;
-        margin-bottom: 24px;
-      }
-
-      .kpi {
-        background: var(--surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 8px;
-        padding: 16px 18px;
-      }
-
-      .kpi-label {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        color: var(--muted);
-      }
-
-      .kpi-value {
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 28px;
-        font-weight: 500;
-        margin-top: 6px;
-        color: #f4f7fa;
-      }
-
-      .kpi-value.gold {
-        color: var(--gold);
-      }
-
-      .kpi-value.ok {
-        color: var(--ok);
-      }
-
-      .kpi-value.warn {
-        color: var(--warn);
-      }
-
-      .panel {
-        background: var(--surface);
-        border: 1px solid var(--border-subtle);
-        border-radius: 8px;
-        overflow: hidden;
-        margin-bottom: 24px;
-      }
-
-      .panel-header {
+        margin-bottom: 18px;
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
+      }
+      .notice.error { border-color: rgba(224, 122, 122, 0.5); color: var(--bad); }
+      .notice.success { border-color: rgba(84, 178, 141, 0.5); color: var(--ok); }
+
+      /* Metrics Strip */
+      .metrics-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid var(--border);
+        border-radius: var(--cd-radius);
+        background: var(--surface);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: var(--cd-shadow);
+        margin-bottom: 22px;
+        overflow: hidden;
+      }
+      .metric-cell { padding: 16px 20px; border-right: 1px solid var(--border); }
+      .metric-cell:last-child { border-right: none; }
+      .metric-label { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+      .metric-value {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 24px;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-bright);
+        line-height: 1.15;
+      }
+      .metric-meta { font-size: 12px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+
+      .text-ok { color: var(--ok); }
+      .text-warn { color: var(--warn); }
+      .text-bad { color: var(--bad); }
+      .text-gold { color: var(--gold); }
+      .text-muted { color: var(--muted); }
+
+      /* Grid layouts */
+      .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+      .grid-asymmetric { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 18px; margin-bottom: 18px; }
+      .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 18px; }
+
+      .surface-block {
+        background: var(--surface);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid var(--border);
+        border-radius: var(--cd-radius);
+        overflow: hidden;
+        transition: border-color var(--cd-transition);
+      }
+      .surface-block:hover { border-color: rgba(170, 183, 200, 0.28); }
+      .surface-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
         padding: 14px 18px;
-        border-bottom: 1px solid var(--border-subtle);
-        background: rgba(255, 255, 255, 0.015);
+        border-bottom: 1px solid var(--border);
       }
+      .surface-title { font-size: 14.5px; font-weight: 600; color: var(--text-bright); margin: 0; }
+      .surface-pad { padding: 18px; }
 
-      .panel-title {
-        font-size: 14px;
-        font-weight: 600;
-        color: #f4f7fa;
-        margin: 0;
+      /* Toolbar / tabs */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
       }
+      .filter-tabs {
+        display: flex;
+        align-items: center;
+        gap: 3px;
+        padding: 3px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+      .filter-tab {
+        appearance: none;
+        border: none;
+        background: transparent;
+        color: var(--muted);
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .filter-tab:hover { color: var(--text-bright); }
+      .filter-tab.active { background: var(--surface-hover); color: var(--gold); font-weight: 600; }
 
-      table {
-        width: 100%;
-        border-collapse: collapse;
+      .toolbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+      .field-input, .field-select, .field-textarea, .search-input {
+        background: var(--surface-input);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--text-bright);
+        padding: 8px 11px;
         font-size: 13px;
       }
-
-      th,
-      td {
-        text-align: left;
-        padding: 12px 16px;
-        border-bottom: 1px solid var(--border-subtle);
-        vertical-align: top;
+      .search-input { width: 220px; min-height: 34px; }
+      .field-select { min-height: 34px; }
+      .field-textarea {
+        width: 100%;
+        min-height: 140px;
+        resize: vertical;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        line-height: 1.5;
       }
+      .field-label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
 
+      /* Tables */
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 10px 15px; border-bottom: 1px solid var(--border); vertical-align: middle; }
       th {
-        font-family: "IBM Plex Mono", monospace;
         font-size: 11px;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
+        font-weight: 600;
         color: var(--muted);
-        font-weight: 500;
-        background: rgba(0, 0, 0, 0.25);
+        white-space: nowrap;
+        background: var(--table-head);
+      }
+      tbody tr.clickable { cursor: pointer; }
+      tbody tr.clickable:hover { background: var(--surface-hover); }
+      tbody tr.selected { background: var(--gold-soft); }
+      tbody tr:last-child td { border-bottom: none; }
+
+      .num { text-align: right; font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .mono { font-family: "IBM Plex Mono", monospace; font-variant-numeric: tabular-nums; }
+      .cell-primary { font-weight: 500; color: var(--text-bright); white-space: nowrap; }
+      .cell-sub {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 2px;
+        max-width: 330px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
-      tr:last-child td {
-        border-bottom: none;
+      .bar-track { width: 100%; height: 6px; background: var(--bar-bg); border-radius: 3px; overflow: hidden; }
+      .bar-fill { height: 100%; background: var(--gold); transition: width 200ms ease; }
+      .bar-fill.ok { background: var(--ok); }
+      .bar-fill.warn { background: var(--warn); }
+      .bar-fill.bad { background: var(--bad); }
+      .bar-fill.blue { background: var(--blue); }
+
+      .card-pad {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
 
-      .mono {
-        font-family: "IBM Plex Mono", monospace;
+      .dropzone {
+        border: 1px dashed var(--border-strong);
+        border-radius: 8px;
+        padding: 34px 20px;
+        text-align: center;
+        background: var(--gold-soft);
+        cursor: pointer;
       }
+      .dropzone.dragover { border-color: var(--gold); }
+      .dropzone-title { font-size: 15.5px; font-weight: 600; color: var(--text-bright); margin: 0 0 6px; }
+      .dropzone-meta { font-size: 13px; color: var(--muted); margin: 0 0 14px; }
 
-      .badge {
-        display: inline-block;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 11px;
-        padding: 2px 8px;
-        border-radius: 4px;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
+      .form-pad { padding: 18px; display: grid; gap: 13px; }
+      .form-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .slider-row { display: grid; grid-template-columns: 150px 1fr 56px; align-items: center; gap: 12px; font-size: 13px; }
+      input[type="range"] { accent-color: var(--gold); width: 100%; }
+
+      .list-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 13px 18px;
+        border-bottom: 1px solid var(--border);
       }
+      .list-row:last-child { border-bottom: none; }
 
-      .badge-high,
-      .badge-matched {
-        background: rgba(78, 168, 133, 0.16);
-        color: #8ee0be;
-        border: 1px solid rgba(78, 168, 133, 0.4);
-      }
-
-      .badge-medium,
-      .badge-low,
-      .badge-partial {
-        background: rgba(212, 164, 77, 0.16);
-        color: #f2cf8a;
-        border: 1px solid rgba(212, 164, 77, 0.4);
-      }
-
-      .badge-none,
-      .badge-unmatched {
-        background: rgba(139, 152, 168, 0.14);
-        color: #c1ccd8;
-        border: 1px solid rgba(139, 152, 168, 0.35);
-      }
-
-      .form-grid {
+      /* AI Assistant */
+      .chat-log {
+        min-height: 260px;
+        max-height: 460px;
+        overflow-y: auto;
         padding: 18px;
         display: grid;
         gap: 14px;
+        align-content: start;
       }
-
-      .row {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 14px;
+      .chat-msg {
+        padding: 13px 16px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface-input);
+        max-width: 82ch;
       }
-
-      label {
-        display: block;
-        font-size: 12px;
-        color: var(--muted);
-        margin-bottom: 6px;
-        font-family: "IBM Plex Mono", monospace;
-      }
-
-      input,
-      select,
-      textarea {
-        width: 100%;
-        background: #06090f;
-        border: 1px solid var(--border-subtle);
-        border-radius: 6px;
-        color: var(--silver);
-        padding: 10px 12px;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 13px;
-      }
-
-      textarea {
-        min-height: 170px;
-        resize: vertical;
-        line-height: 1.45;
-      }
-
-      input:focus,
-      select:focus,
-      textarea:focus {
-        outline: none;
-        border-color: var(--gold);
-      }
-
-      pre {
-        margin: 0;
-        padding: 16px 18px;
-        background: #06090f;
-        color: #c9d5e2;
-        font-family: "IBM Plex Mono", monospace;
-        font-size: 12px;
-        overflow-x: auto;
-        line-height: 1.5;
-      }
-
-      .hidden {
-        display: none;
-      }
-
-      .error-box {
-        padding: 12px 16px;
-        background: rgba(180, 62, 62, 0.15);
-        border: 1px solid rgba(210, 90, 90, 0.45);
-        color: #f6b3b3;
-        border-radius: 6px;
-        font-size: 13px;
-        margin-bottom: 16px;
-      }
-
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        align-items: center;
-      }
-
-      .reason-text {
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .table-scroll {
-        overflow-x: auto;
-      }
-
-      footer {
-        margin-top: 40px;
-        padding-top: 18px;
-        border-top: 1px solid var(--border-subtle);
+      .chat-msg.user { justify-self: end; background: var(--gold-soft); border-color: var(--border-strong); }
+      .chat-msg-role { font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+      .chat-citations { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px; }
+      .cite-link {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--gold);
+        padding: 3px 8px;
+        border-radius: 4px;
         font-family: "IBM Plex Mono", monospace;
         font-size: 11px;
-        color: var(--muted);
+        cursor: pointer;
+      }
+      .cite-link:hover { background: var(--gold-soft); }
+
+      /* Drawers & Command Palette */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        background: var(--backdrop);
+        z-index: 40;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 180ms ease;
+      }
+      .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+      .drawer {
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(540px, 100vw);
+        height: 100vh;
+        background: var(--surface);
+        border-left: 1px solid var(--border);
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        transform: translateX(100%);
+        transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .drawer.open { transform: translateX(0); }
+      .drawer-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .drawer-title { font-size: 17px; font-weight: 600; color: var(--text-bright); margin: 0; }
+      .drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; display: grid; gap: 18px; align-content: start; }
+      .drawer-footer {
+        padding: 12px 20px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: var(--surface);
+      }
+      .drawer-section-title { font-size: 12px; font-weight: 600; color: var(--muted); margin: 0 0 8px; }
+
+      .canonical-box {
+        padding: 10px 12px;
+        background: var(--surface-input);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        word-break: break-all;
+        color: var(--gold);
+      }
+
+      .signal-row {
+        display: grid;
+        grid-template-columns: 118px 1fr 44px;
+        align-items: center;
+        gap: 10px;
+        font-size: 12px;
+        margin-bottom: 7px;
+      }
+
+      .preview-img {
+        width: 100%;
+        max-height: 220px;
+        object-fit: contain;
+        background: var(--surface-input);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+
+      /* Command Palette Modal */
+      .cmd-modal {
+        position: fixed;
+        top: 14vh;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(560px, 92vw);
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        border-radius: 10px;
+        z-index: 70;
+        overflow: hidden;
+      }
+      .cmd-input {
+        width: 100%;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface-input);
+        padding: 14px 18px;
+        font-size: 14px;
+        color: var(--text-bright);
+        outline: none;
+      }
+      .cmd-list { max-height: 320px; overflow-y: auto; }
+      .cmd-item {
+        width: 100%;
+        appearance: none;
+        border: none;
+        border-bottom: 1px solid var(--border);
+        background: transparent;
+        padding: 11px 18px;
         display: flex;
         justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        color: var(--silver);
+        cursor: pointer;
+        text-align: left;
+      }
+      .cmd-item:hover { background: var(--surface-hover); color: var(--text-bright); }
+      .cmd-item:last-child { border-bottom: none; }
+
+      .empty-state { padding: 40px 20px; text-align: center; color: var(--muted); }
+      .empty-state h3 { color: var(--text-bright); margin: 0 0 6px; font-size: 15px; }
+
+      .svg-chart { width: 100%; height: auto; display: block; }
+      .hidden { display: none !important; }
+
+      /* Switch toggle */
+      .toggle-btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: var(--surface-input);
+        color: var(--muted);
+        border-radius: 6px;
+        padding: 5px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .toggle-btn.on { border-color: var(--ok); color: var(--ok); }
+
+      /* Cloud Dynasty Monumental Footer */
+      .cd-footer {
+        margin-top: 56px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+        display: flex;
         flex-wrap: wrap;
-        gap: 8px;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .cd-footer-wordmark {
+        font-family: var(--cd-heading);
+        font-size: clamp(26px, 3vw, 38px);
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: var(--text-bright);
+        line-height: 1;
+      }
+      .cd-footer-tagline {
+        font-family: var(--cd-display);
+        font-style: italic;
+        font-size: 16px;
+        color: var(--gold);
+        margin-top: 6px;
+      }
+      .cd-footer-sig {
+        font-family: var(--cd-label);
+        font-size: 10.5px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .cd-footer-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 10px;
+        text-align: right;
+      }
+      .cd-footer-quote {
+        font-family: var(--cd-display);
+        font-style: italic;
+        font-size: 15px;
+        color: var(--silver);
+        max-width: 38ch;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      @media (max-width: 1080px) {
+        .metrics-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .metric-cell:nth-child(2) { border-right: none; }
+        .metric-cell:nth-child(1), .metric-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
+        .grid-2, .grid-asymmetric { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 780px) {
+        .sidebar {
+          position: fixed;
+          left: 0;
+          top: 0;
+          z-index: 60;
+          transform: translateX(-100%);
+          transition: transform 200ms ease;
+        }
+        .sidebar.open { transform: translateX(0); }
+        .mobile-menu-btn { display: inline-flex; }
+        .topbar { padding: 0 14px; }
+        .viewport { padding: 18px 14px 44px; }
+        .form-row { grid-template-columns: 1fr; }
+        .metrics-strip { grid-template-columns: 1fr; }
+        .metric-cell { border-right: none; border-bottom: 1px solid var(--border); }
+        .metric-cell:last-child { border-bottom: none; }
+        .search-input { width: 100%; }
+        .cd-footer-right { align-items: flex-start; text-align: left; }
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <header>
-        <div>
-          <div class="eyebrow">Cloud Dynasty · ReceiptFlow Reconcile</div>
-          <h1>ReceiptFlow Reconcile</h1>
-          <p class="subtitle">
-            Cross-channel receipt normalization and automatic matching to expenses and projects.
-          </p>
+    <div id="cd-scroll-progress" class="cd-scroll-progress" aria-hidden="true"></div>
+    <div class="app-shell">
+      <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+        <a href="#dashboard" class="brand-wrap">
+          <svg class="cd-emblem" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 3L31 18L18 33L5 18L18 3Z" stroke="#C8A96B" stroke-width="1.2" opacity="0.85" />
+            <path d="M18 8L26 18L18 28L10 18L18 8Z" stroke="#D9E0E8" stroke-width="1.1" />
+            <circle cx="18" cy="18" r="2.2" fill="#C8A96B" />
+          </svg>
+          <span class="brand-stack">
+            <span class="brand-mark">ReceiptFlow</span>
+            <span class="brand-sub">Cloud Dynasty</span>
+          </span>
+        </a>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard">
+            <span>Dashboard</span>
+            <span class="nav-count"></span>
+          </button>
+          <button class="nav-item" data-view="ledger">
+            <span>Ledger Queue</span>
+            <span class="nav-count" id="nav-count-receipts">0</span>
+          </button>
+          <button class="nav-item" data-view="intake">
+            <span>Batch Intake</span>
+            <span class="nav-count" id="nav-count-staged"></span>
+          </button>
+          <button class="nav-item" data-view="financials">
+            <span>Expenses &amp; Budgets</span>
+            <span class="nav-count" id="nav-count-expenses">0</span>
+          </button>
+          <button class="nav-item" data-view="anomalies">
+            <span>Anomalies</span>
+            <span class="nav-count alert" id="nav-count-anomalies">0</span>
+          </button>
+          <button class="nav-item" data-view="assistant">
+            <span>AI Assistant</span>
+            <span class="nav-count"></span>
+          </button>
+          <button class="nav-item" data-view="automation">
+            <span>Automation</span>
+            <span class="nav-count"></span>
+          </button>
+          <button class="nav-item" data-view="reports">
+            <span>Reports &amp; Audit</span>
+            <span class="nav-count"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <strong>CLOUD DYNASTY</strong>
+          <em>Beyond Boundaries. Beyond Time.</em>
         </div>
-        <button id="run-demo-btn" class="btn">Run Batch Demo</button>
-      </header>
+      </aside>
 
-      <div id="error-banner" class="error-box hidden"></div>
-
-      <nav class="tabs" aria-label="Workspace modes">
-        <button class="tab active" data-tab="demo">Demo Reconciliation</button>
-        <button class="tab" data-tab="workbench">Normalize &amp; Match</button>
-        <button class="tab" data-tab="expenses">Demo Expenses</button>
-      </nav>
-
-      <section id="tab-demo">
-        <div class="kpis" id="kpi-grid"></div>
-
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">Reconciliation Results</h2>
-            <span id="run-meta" class="mono reason-text"></span>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>File</th>
-                  <th>Merchant</th>
-                  <th>Date</th>
-                  <th>Total</th>
-                  <th>Status</th>
-                  <th>Score</th>
-                  <th>Matched Expense</th>
-                  <th>Signals</th>
-                </tr>
-              </thead>
-              <tbody id="results-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section id="tab-workbench" class="hidden">
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">Single Receipt Intake</h2>
-            <div class="actions">
-              <select id="sample-select" aria-label="Load sample receipt" style="width: auto">
-                <option value="">Load sample receipt…</option>
-              </select>
+      <div class="main-col">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle menu">Menu</button>
+            <div class="breadcrumb">
+              <span>ReceiptFlow Infinity</span>
+              <span aria-hidden="true">/</span>
+              <strong id="breadcrumb-current">Dashboard</strong>
             </div>
           </div>
-          <div class="form-grid">
-            <div class="row">
+          <div class="topbar-actions">
+            <button id="btn-cmd-palette" class="btn btn-quiet" title="Command Palette (Ctrl+K)">Search</button>
+            <button id="btn-notifications" class="btn btn-quiet">
+              Alerts <span id="notif-unread-count" class="mono"></span>
+            </button>
+            <button id="btn-access" class="btn btn-quiet" title="Workspace Access &amp; RBAC">Access</button>
+            <button id="btn-theme-toggle" class="btn btn-quiet" aria-label="Toggle theme">Light</button>
+            <button id="header-intake-btn" class="btn">Add Receipts</button>
+          </div>
+        </header>
+
+        <main class="viewport">
+          <div id="notice-bar" class="notice hidden" role="status"></div>
+
+          <!-- 1. DASHBOARD -->
+          <section id="view-dashboard">
+            <div class="view-header">
               <div>
-                <label for="wb-filename">Filename</label>
-                <input id="wb-filename" type="text" value="receipt.txt" />
+                <h1 class="view-title">Financial Operations Overview</h1>
+                <p class="view-subtitle">
+                  Live reconciliation performance, expenditure trends, budget utilization, and explainable review flags derived strictly from ledger records.
+                </p>
               </div>
+              <button id="dash-reconcile-btn" class="btn btn-secondary">Run Reconciliation</button>
+            </div>
+
+            <div class="metrics-strip" id="dash-metrics"></div>
+
+            <div class="grid-asymmetric">
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Monthly Expenditure vs Captured Receipts</h2>
+                  <span class="text-muted" style="font-size: 12px">USD equivalent</span>
+                </div>
+                <div class="surface-pad" id="chart-monthly"></div>
+              </div>
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Reconciliation Funnel</h2>
+                </div>
+                <div class="surface-pad" id="chart-funnel"></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Category Spend &amp; Budget Health</h2>
+                </div>
+                <div class="surface-pad" id="chart-categories"></div>
+              </div>
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Open Review Flags</h2>
+                  <button class="btn btn-quiet" id="dash-view-anomalies">View all</button>
+                </div>
+                <div id="dash-anomalies-list"></div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Capture Channel Quality</h2>
+                </div>
+                <div class="surface-pad" id="chart-channels"></div>
+              </div>
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Recent Audit Activity</h2>
+                </div>
+                <div id="dash-activity-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. LEDGER QUEUE -->
+          <section id="view-ledger" class="hidden">
+            <div class="view-header">
               <div>
-                <label for="wb-channel">Capture Channel (optional)</label>
-                <select id="wb-channel">
-                  <option value="">Auto-detect</option>
-                  <option value="paper_scan">paper_scan</option>
-                  <option value="mobile_photo">mobile_photo</option>
-                  <option value="pdf_upload">pdf_upload</option>
-                  <option value="email_attachment">email_attachment</option>
-                  <option value="cloud_drive">cloud_drive</option>
-                  <option value="api_ingest">api_ingest</option>
-                  <option value="unknown">unknown</option>
+                <h1 class="view-title">Receipt-to-Ledger Queue</h1>
+                <p class="view-subtitle">
+                  Canonical audit filenames, document quality scores, multi-signal match results, and human-in-the-loop verification.
+                </p>
+              </div>
+              <button id="btn-rerun-reconcile" class="btn btn-secondary">Re-run Matching</button>
+            </div>
+
+            <div class="toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button class="filter-tab active" data-status-filter="all">All</button>
+                <button class="filter-tab" data-status-filter="matched">Matched</button>
+                <button class="filter-tab" data-status-filter="partial">Needs Review</button>
+                <button class="filter-tab" data-status-filter="unmatched">Unmatched</button>
+                <button class="filter-tab" data-status-filter="verified">Verified</button>
+                <button class="filter-tab" data-status-filter="duplicates">Duplicates</button>
+              </div>
+              <div class="toolbar-right">
+                <select id="filter-channel" class="field-select" aria-label="Filter by channel">
+                  <option value="all">All channels</option>
+                  <option value="pdf_upload">PDF upload</option>
+                  <option value="mobile_photo">Mobile photo</option>
+                  <option value="paper_scan">Paper scan</option>
+                  <option value="email_attachment">Email</option>
+                  <option value="unknown">Other / text</option>
                 </select>
+                <input id="search-ledger" type="search" class="search-input" placeholder="Search merchant, file, ref…" />
               </div>
             </div>
+
+            <div class="surface-block">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Merchant &amp; Canonical Name</th>
+                      <th>Channel</th>
+                      <th>Date</th>
+                      <th class="num">Total</th>
+                      <th class="num">Quality</th>
+                      <th>Status</th>
+                      <th class="num">Score</th>
+                      <th>Expense / Project</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledger-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. BATCH INTAKE -->
+          <section id="view-intake" class="hidden">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">Cross-Channel Batch Intake</h1>
+                <p class="view-subtitle">
+                  Upload PDFs (multi-page supported), images (JPG, PNG, HEIC, WebP), email files, or text receipts without manual naming or foldering.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-asymmetric">
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Upload Mixed Receipt Files</h2>
+                  <button id="btn-clear-staged" class="btn btn-quiet hidden">Clear Queue</button>
+                </div>
+                <div class="form-pad">
+                  <div id="dropzone" class="dropzone" tabindex="0" role="button">
+                    <p class="dropzone-title">Drop PDFs, photos, scans, or text receipts here</p>
+                    <p class="dropzone-meta">Supports .pdf, .jpg, .png, .heic, .webp, .eml, .txt, .csv — up to 25 files.</p>
+                    <button type="button" class="btn btn-secondary" id="btn-browse-files">Choose Files</button>
+                    <input id="file-input" type="file" multiple accept=".pdf,.txt,.csv,.eml,.jpg,.jpeg,.png,.webp,.heic,.bmp" class="hidden" />
+                  </div>
+                  <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--silver); cursor: pointer">
+                    <input id="intake-use-ai" type="checkbox" />
+                    <span>Run server-side Gemini multimodal extraction on PDFs and images when available</span>
+                  </label>
+                  <div id="staged-container" class="hidden">
+                    <div id="staged-list"></div>
+                    <div style="margin-top: 12px; display: flex; justify-content: flex-end">
+                      <button id="btn-ingest-files" class="btn">Normalize &amp; Match Batch</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Paste Receipt Text</h2>
+                  <select id="intake-sample-select" class="field-select" aria-label="Load sample text">
+                    <option value="">Load sample…</option>
+                  </select>
+                </div>
+                <div class="form-pad">
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label" for="paste-filename">Source Filename</label>
+                      <input id="paste-filename" class="field-input" style="width: 100%" value="scan_receipt.txt" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="paste-channel">Capture Channel</label>
+                      <select id="paste-channel" class="field-select" style="width: 100%">
+                        <option value="">Auto-detect</option>
+                        <option value="paper_scan">Paper scan</option>
+                        <option value="mobile_photo">Mobile photo</option>
+                        <option value="pdf_upload">PDF upload</option>
+                        <option value="email_attachment">Email attachment</option>
+                        <option value="unknown">Other / text</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div>
+                    <label class="field-label" for="paste-text">Raw Receipt or OCR Text</label>
+                    <textarea id="paste-text" class="field-textarea" placeholder="Paste receipt or invoice contents…"></textarea>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end">
+                    <button id="btn-ingest-paste" class="btn">Add to Ledger &amp; Match</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. FINANCIALS (EXPENSES, PROJECTS, DEPARTMENTS, BUDGETS, POLICIES) -->
+          <section id="view-financials" class="hidden">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">Expenses, Budgets &amp; Policies</h1>
+                <p class="view-subtitle">
+                  Manage candidate expenses, project and department allocations, period budgets, and active spend policies.
+                </p>
+              </div>
+            </div>
+
+            <div class="toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button class="filter-tab active" data-fin-tab="expenses">Expenses</button>
+                <button class="filter-tab" data-fin-tab="projects">Projects</button>
+                <button class="filter-tab" data-fin-tab="departments">Departments</button>
+                <button class="filter-tab" data-fin-tab="budgets">Budgets</button>
+                <button class="filter-tab" data-fin-tab="policies">Policies</button>
+                <button class="filter-tab" data-fin-tab="periods">Periods</button>
+              </div>
+            </div>
+
+            <div id="fin-expenses">
+              <div style="margin-bottom: 12px; display: flex; justify-content: flex-end">
+                <button id="btn-toggle-expense-form" class="btn">New Expense</button>
+              </div>
+              <div id="expense-form-panel" class="surface-block hidden" style="margin-bottom: 16px">
+                <div class="surface-header">
+                  <h2 class="surface-title">Add Expense Entry</h2>
+                  <button id="btn-cancel-expense" class="btn btn-quiet">Cancel</button>
+                </div>
+                <form id="form-new-expense" class="form-pad">
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label" for="exp-desc">Description</label>
+                      <input id="exp-desc" class="field-input" style="width: 100%" required />
+                    </div>
+                    <div>
+                      <label class="field-label" for="exp-merchant">Merchant Hint</label>
+                      <input id="exp-merchant" class="field-input" style="width: 100%" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label" for="exp-amount">Amount</label>
+                      <input id="exp-amount" class="field-input mono" style="width: 100%" type="number" step="0.01" min="0.01" required />
+                    </div>
+                    <div>
+                      <label class="field-label" for="exp-date">Expense Date</label>
+                      <input id="exp-date" class="field-input mono" style="width: 100%" type="date" required />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label" for="exp-project">Project</label>
+                      <select id="exp-project" class="field-select" style="width: 100%"></select>
+                    </div>
+                    <div>
+                      <label class="field-label" for="exp-category">Category</label>
+                      <input id="exp-category" class="field-input" style="width: 100%" value="General" />
+                    </div>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label" for="exp-ref">Transaction Ref (optional)</label>
+                      <input id="exp-ref" class="field-input mono" style="width: 100%" placeholder="INV-1042" />
+                    </div>
+                    <div>
+                      <label class="field-label" for="exp-currency">Currency</label>
+                      <select id="exp-currency" class="field-select mono" style="width: 100%">
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="CAD">CAD</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end">
+                    <button type="submit" class="btn">Save &amp; Reconcile</button>
+                  </div>
+                </form>
+              </div>
+              <div class="surface-block">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Expense</th>
+                        <th>Merchant Hint</th>
+                        <th>Project</th>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th class="num">Amount</th>
+                        <th>Coverage</th>
+                        <th>Approval</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="expenses-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div id="fin-projects" class="hidden">
+              <div style="margin-bottom: 12px; display: flex; justify-content: flex-end">
+                <button id="btn-toggle-project-form" class="btn">New Project</button>
+              </div>
+              <div id="project-form-panel" class="surface-block hidden" style="margin-bottom: 16px">
+                <form id="form-new-project" class="form-pad">
+                  <div class="form-row">
+                    <div><label class="field-label">Project Name</label><input id="prj-name" class="field-input" style="width: 100%" required /></div>
+                    <div><label class="field-label">Short Code</label><input id="prj-code" class="field-input mono" style="width: 100%" required maxlength="12" /></div>
+                  </div>
+                  <div class="form-row">
+                    <div><label class="field-label">Budget (USD)</label><input id="prj-budget" class="field-input mono" style="width: 100%" type="number" step="0.01" min="0" /></div>
+                    <div><label class="field-label">Department</label><select id="prj-dept" class="field-select" style="width: 100%"></select></div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end"><button type="submit" class="btn">Create Project</button></div>
+                </form>
+              </div>
+              <div id="projects-grid" class="cards-grid"></div>
+            </div>
+
+            <div id="fin-departments" class="hidden">
+              <div style="margin-bottom: 12px; display: flex; justify-content: flex-end">
+                <button id="btn-toggle-dept-form" class="btn">New Department</button>
+              </div>
+              <div id="dept-form-panel" class="surface-block hidden" style="margin-bottom: 16px">
+                <form id="form-new-dept" class="form-pad">
+                  <div class="form-row">
+                    <div><label class="field-label">Department Name</label><input id="dept-name" class="field-input" style="width: 100%" required /></div>
+                    <div><label class="field-label">Code</label><input id="dept-code" class="field-input mono" style="width: 100%" required maxlength="10" /></div>
+                  </div>
+                  <div class="form-row">
+                    <div><label class="field-label">Budget (USD)</label><input id="dept-budget" class="field-input mono" style="width: 100%" type="number" step="0.01" min="0" /></div>
+                    <div><label class="field-label">Lead</label><input id="dept-lead" class="field-input" style="width: 100%" /></div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end"><button type="submit" class="btn">Create Department</button></div>
+                </form>
+              </div>
+              <div id="departments-grid" class="cards-grid"></div>
+            </div>
+
+            <div id="fin-budgets" class="hidden">
+              <div style="margin-bottom: 12px; display: flex; justify-content: flex-end">
+                <button id="btn-toggle-budget-form" class="btn">New Budget</button>
+              </div>
+              <div id="budget-form-panel" class="surface-block hidden" style="margin-bottom: 16px">
+                <form id="form-new-budget" class="form-pad">
+                  <div class="form-row">
+                    <div><label class="field-label">Budget Name</label><input id="bgt-name" class="field-input" style="width: 100%" required /></div>
+                    <div><label class="field-label">Period (YYYY-MM)</label><input id="bgt-period" class="field-input mono" style="width: 100%" required /></div>
+                  </div>
+                  <div class="form-row">
+                    <div>
+                      <label class="field-label">Scope Type</label>
+                      <select id="bgt-scope-type" class="field-select" style="width: 100%">
+                        <option value="project">Project</option>
+                        <option value="department">Department</option>
+                        <option value="category">Category</option>
+                        <option value="global">Global</option>
+                      </select>
+                    </div>
+                    <div><label class="field-label">Scope ID / Category</label><input id="bgt-scope-id" class="field-input" style="width: 100%" placeholder="prj-alpha or Meals" /></div>
+                  </div>
+                  <div class="form-row">
+                    <div><label class="field-label">Limit Amount (USD)</label><input id="bgt-limit" class="field-input mono" style="width: 100%" type="number" step="0.01" min="1" required /></div>
+                    <div><label class="field-label">Alert Threshold (%)</label><input id="bgt-threshold" class="field-input mono" style="width: 100%" type="number" min="10" max="100" value="80" /></div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end"><button type="submit" class="btn">Create Budget</button></div>
+                </form>
+              </div>
+              <div id="budgets-grid" class="cards-grid"></div>
+            </div>
+
+            <div id="fin-policies" class="hidden">
+              <div id="policies-container" class="cards-grid"></div>
+            </div>
+
+            <div id="fin-periods" class="hidden">
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Financial Period Close Controls</h2>
+                  <span class="text-muted" style="font-size: 12px">Closed months block edits and deletions until an Admin reopens them</span>
+                </div>
+                <div id="periods-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 5. ANOMALIES -->
+          <section id="view-anomalies" class="hidden">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">Anomaly &amp; Policy Review Flags</h1>
+                <p class="view-subtitle">
+                  Explainable rules flag duplicates, tax/subtotal variances, split transactions, currency mismatches, and policy exceptions for human review.
+                </p>
+              </div>
+            </div>
+            <div class="toolbar">
+              <div class="filter-tabs" role="tablist">
+                <button class="filter-tab active" data-anm-filter="open">Open</button>
+                <button class="filter-tab" data-anm-filter="all">All</button>
+                <button class="filter-tab" data-anm-filter="high">High Severity</button>
+                <button class="filter-tab" data-anm-filter="resolved">Resolved</button>
+              </div>
+            </div>
+            <div class="surface-block">
+              <div id="anomalies-list"></div>
+            </div>
+          </section>
+
+          <!-- 6. AI FINANCIAL ASSISTANT -->
+          <section id="view-assistant" class="hidden">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">AI Financial Assistant</h1>
+                <p class="view-subtitle">
+                  Ask natural-language questions grounded strictly in your live ledger, anomalies, budgets, and reconciliation records.
+                </p>
+              </div>
+            </div>
+            <div class="surface-block">
+              <div class="surface-header">
+                <h2 class="surface-title">Ledger Query Console</h2>
+                <span id="ai-status-text" class="text-muted" style="font-size: 12px"></span>
+              </div>
+              <div class="chat-log" id="chat-log"></div>
+              <div style="border-top: 1px solid var(--border); padding: 14px 18px; display: grid; gap: 10px">
+                <div style="display: flex; flex-wrap: wrap; gap: 6px" id="suggested-prompts"></div>
+                <form id="chat-form" style="display: flex; gap: 10px">
+                  <input id="chat-input" class="field-input" style="flex: 1" placeholder="Ask about unmatched receipts, anomalies, budget deviations, or project spend…" />
+                  <button id="chat-submit" type="submit" class="btn">Ask Assistant</button>
+                </form>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. AUTOMATION & INTEGRATIONS -->
+          <section id="view-automation" class="hidden">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">Automation &amp; Integrations</h1>
+                <p class="view-subtitle">
+                  Configure workflow triggers and inspect real environment readiness for external accounting, banking, email, and AI connectors.
+                </p>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="surface-block">
+                <div class="surface-header"><h2 class="surface-title">Workflow Automation Rules</h2></div>
+                <div id="automations-list"></div>
+              </div>
+              <div class="surface-block">
+                <div class="surface-header">
+                  <h2 class="surface-title">Enterprise Integration Architecture</h2>
+                  <button id="btn-test-slack" class="btn btn-quiet">Test Slack Webhook</button>
+                </div>
+                <div id="integrations-list"></div>
+              </div>
+            </div>
+            <div class="surface-block" style="margin-top: 18px">
+              <div class="surface-header">
+                <h2 class="surface-title">Workspace Security &amp; Team Access</h2>
+                <button id="btn-open-access-panel" class="btn btn-secondary">Manage Access</button>
+              </div>
+              <div id="security-panel-body" class="surface-pad"></div>
+            </div>
+          </section>
+
+          <!-- 8. REPORTS & AUDIT -->
+          <section id="view-reports" class="hidden">
+            <div class="view-header">
+              <div>
+                <h1 class="view-title">Reports, Matching Rules &amp; Audit Trail</h1>
+                <p class="view-subtitle">
+                  Export traceable audit statements, tune reconciliation weights, and inspect immutable run and action logs.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-block">
+                <div class="surface-header"><h2 class="surface-title">Report &amp; Export Center</h2></div>
+                <div style="padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; flex-wrap: wrap; align-items: end">
+                  <div style="flex: 1; min-width: 118px">
+                    <label class="field-label" for="export-from">From</label>
+                    <input id="export-from" type="date" class="field-input" style="width: 100%; padding: 6px 8px; font-size: 12px" />
+                  </div>
+                  <div style="flex: 1; min-width: 118px">
+                    <label class="field-label" for="export-to">To</label>
+                    <input id="export-to" type="date" class="field-input" style="width: 100%; padding: 6px 8px; font-size: 12px" />
+                  </div>
+                  <div style="flex: 1.2; min-width: 130px">
+                    <label class="field-label" for="export-project">Project</label>
+                    <select id="export-project" class="field-select" style="width: 100%; padding: 6px 8px; font-size: 12px"><option value="">All Projects</option></select>
+                  </div>
+                  <button id="btn-export-clear-filters" class="btn btn-quiet" style="padding: 6px 10px; font-size: 12px">Clear</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Multi-Sheet Excel Workbook (.xlsx)</div><div class="cell-sub" style="white-space: normal">Styled 7-sheet workbook: Summary, Ledger, Expenses, Tax, Exceptions, Budgets &amp; Audit Logs.</div></div>
+                  <button id="btn-download-xlsx" class="btn btn-secondary">Download .xlsx</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Executive Reconciliation Statement (.pdf)</div><div class="cell-sub" style="white-space: normal">Branded multi-page binary PDF with KPIs, tax, budgets, ledger &amp; review flags.</div></div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <button id="btn-download-pdf" class="btn btn-secondary">Download .pdf</button>
+                    <button id="btn-open-report-html" class="btn btn-quiet">Print View</button>
+                  </div>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Audit Ledger CSV</div><div class="cell-sub" style="white-space: normal">Canonical filenames, folders, tax, payment method, and signals.</div></div>
+                  <button data-export-url="/api/export/csv" data-export-name="receiptflow_audit_ledger.csv" class="btn btn-secondary">Download</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Tax Summary CSV</div><div class="cell-sub" style="white-space: normal">Subtotal, tax, currency, and reference lines for tax filing.</div></div>
+                  <button data-export-url="/api/export/tax-csv" data-export-name="receiptflow_tax_summary.csv" class="btn btn-secondary">Download</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Exception &amp; Anomaly Report CSV</div><div class="cell-sub" style="white-space: normal">All policy, duplicate, variance, and budget flags.</div></div>
+                  <button data-export-url="/api/export/exceptions-csv" data-export-name="receiptflow_exceptions_report.csv" class="btn btn-secondary">Download</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Reconciliation Statement JSON</div><div class="cell-sub" style="white-space: normal">Structured JSON with summary, analytics, and receipts.</div></div>
+                  <button data-export-url="/api/export/json" data-export-name="receiptflow_reconciliation_report.json" class="btn btn-secondary">Download</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Canonical Rename Manifest</div><div class="cell-sub" style="white-space: normal">Maps original filenames to ledger folder paths.</div></div>
+                  <button data-export-url="/api/export/manifest" data-export-name="receiptflow_naming_manifest.json" class="btn btn-secondary">Download</button>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Full Workspace Backup &amp; Restore</div><div class="cell-sub" style="white-space: normal">Download a schema-versioned JSON snapshot or restore a prior backup.</div></div>
+                  <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                    <button id="btn-download-backup" class="btn btn-secondary">Backup</button>
+                    <button id="btn-trigger-restore" class="btn btn-secondary">Restore</button>
+                    <input id="input-restore-file" type="file" accept=".json,application/json" class="hidden" />
+                  </div>
+                </div>
+                <div class="list-row">
+                  <div><div class="cell-primary">Reset Sample Dataset</div><div class="cell-sub" style="white-space: normal">Restores demo receipts, expenses, budgets, and policies.</div></div>
+                  <button id="btn-reset-demo" class="btn btn-danger">Reset Demo</button>
+                </div>
+              </div>
+
+              <div class="surface-block">
+                <div class="surface-header"><h2 class="surface-title">Signal Weights &amp; Match Threshold</h2></div>
+                <div class="form-pad">
+                  <div class="slider-row"><span>Minimum Score</span><input id="rule-min-score" type="range" min="0.1" max="0.9" step="0.05" value="0.4" /><span class="num" id="rule-min-score-val">40%</span></div>
+                  <div class="slider-row"><span>Amount Tolerance</span><input id="rule-tolerance" type="range" min="0" max="5" step="0.05" value="0.05" /><span class="num" id="rule-tolerance-val">$0.05</span></div>
+                  <div class="slider-row"><span>Amount Match</span><input id="rule-w-amount" type="range" min="0" max="1" step="0.05" value="0.45" /><span class="num" id="rule-w-amount-val">0.45</span></div>
+                  <div class="slider-row"><span>Date Proximity</span><input id="rule-w-date" type="range" min="0" max="1" step="0.05" value="0.25" /><span class="num" id="rule-w-date-val">0.25</span></div>
+                  <div class="slider-row"><span>Merchant Fuzzy</span><input id="rule-w-merchant" type="range" min="0" max="1" step="0.05" value="0.25" /><span class="num" id="rule-w-merchant-val">0.25</span></div>
+                  <div class="slider-row"><span>Project Affinity</span><input id="rule-w-project" type="range" min="0" max="1" step="0.05" value="0.05" /><span class="num" id="rule-w-project-val">0.05</span></div>
+                  <div style="margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--border)">
+                    <div class="field-label">Canonical Naming Template</div>
+                    <div class="canonical-box">ledger/{YYYY}/{MM}/{PROJECT}/{YYYY-MM-DD}_{merchant}_{amount}_{channel}_{PROJECT}.{ext}</div>
+                  </div>
+                  <div style="display: flex; justify-content: flex-end">
+                    <button id="btn-apply-rules" class="btn">Apply Rules &amp; Re-run</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="surface-block">
+                <div class="surface-header"><h2 class="surface-title">Reconciliation Run History</h2></div>
+                <div class="table-wrap">
+                  <table>
+                    <thead><tr><th>Run ID</th><th>Finished</th><th class="num">Processed</th><th class="num">Matched</th><th class="num">Review</th><th class="num">Dups</th></tr></thead>
+                    <tbody id="runs-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="surface-block">
+                <div class="surface-header"><h2 class="surface-title">Audit Log Trail</h2></div>
+                <div id="audit-logs-list" style="max-height: 360px; overflow-y: auto"></div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="cd-footer" aria-label="Cloud Dynasty Brand Footer">
             <div>
-              <label for="wb-text">Receipt Text</label>
-              <textarea
-                id="wb-text"
-                placeholder="Paste receipt text here to normalize and match against open demo expenses..."
-              ></textarea>
+              <div class="cd-footer-wordmark">CLOUD DYNASTY</div>
+              <div class="cd-footer-tagline">Beyond Boundaries. Beyond Time.</div>
+              <div class="cd-footer-sig">Built on Vision · United by Purpose · Defined by Infinity</div>
             </div>
-            <div class="actions">
-              <button id="btn-normalize" class="btn btn-secondary">Normalize Only</button>
-              <button id="btn-match" class="btn">Normalize &amp; Match</button>
+            <div class="cd-footer-right">
+              <div class="cd-footer-quote">Not everything extraordinary lives in darkness. Some things are born in light.</div>
+              <button id="btn-light-realm" class="btn btn-secondary">Discover Light Realm</button>
             </div>
-          </div>
-        </div>
-
-        <div id="wb-output-panel" class="panel hidden">
-          <div class="panel-header">
-            <h2 class="panel-title" id="wb-output-title">Output</h2>
-            <span id="wb-output-badge" class="badge"></span>
-          </div>
-          <pre id="wb-output-json"></pre>
-        </div>
-      </section>
-
-      <section id="tab-expenses" class="hidden">
-        <div class="panel">
-          <div class="panel-header">
-            <h2 class="panel-title">Synthetic Demo Expenses</h2>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Project</th>
-                  <th>Description</th>
-                  <th>Merchant Hint</th>
-                  <th>Date</th>
-                  <th>Amount</th>
-                  <th>Category</th>
-                </tr>
-              </thead>
-              <tbody id="expenses-body"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <footer>
-        <span>CLOUD DYNASTY · Beyond Boundaries. Beyond Time.</span>
-        <span>Rule &amp; fuzzy-based matching · In-memory synthetic demo expenses</span>
-      </footer>
+          </footer>
+        </main>
+      </div>
     </div>
 
-    <script>
-      const errorBanner = document.getElementById("error-banner");
+    <!-- Drawers & Command Palette -->
+    <div id="drawer-backdrop" class="drawer-backdrop"></div>
 
-      function showError(msg) {
-        if (!msg) {
-          errorBanner.classList.add("hidden");
-          errorBanner.textContent = "";
-          return;
-        }
-        errorBanner.textContent = msg;
-        errorBanner.classList.remove("hidden");
-      }
+    <aside id="receipt-drawer" class="drawer" aria-label="Receipt inspection">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="drawer-title">Receipt Details</h2>
+          <div id="drawer-subtitle" class="text-muted" style="font-size: 12px; margin-top: 2px"></div>
+        </div>
+        <button id="drawer-close" class="btn btn-quiet">Close</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+      <div class="drawer-footer" id="drawer-footer"></div>
+    </aside>
 
-      function el(tag, className, text) {
-        const node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined && text !== null) node.textContent = String(text);
-        return node;
-      }
+    <aside id="notif-drawer" class="drawer" aria-label="Notifications" style="width: min(420px, 100vw)">
+      <div class="drawer-header">
+        <h2 class="drawer-title">Notifications</h2>
+        <div style="display: flex; gap: 6px">
+          <button id="btn-read-all" class="btn btn-quiet">Mark all read</button>
+          <button id="notif-close" class="btn btn-quiet">Close</button>
+        </div>
+      </div>
+      <div class="drawer-body" id="notif-body" style="padding: 0; gap: 0"></div>
+    </aside>
 
-      function badgeClass(statusOrConf) {
-        if (statusOrConf === "matched" || statusOrConf === "high") return "badge badge-high";
-        if (statusOrConf === "partial" || statusOrConf === "medium" || statusOrConf === "low") {
-          return "badge badge-medium";
-        }
-        return "badge badge-none";
-      }
+    <div id="cmd-modal" class="cmd-modal hidden" role="dialog" aria-label="Command palette">
+      <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to view, search receipts, or run an action…" />
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
 
-      // Tabs
-      document.querySelectorAll(".tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-          btn.classList.add("active");
-          const target = btn.getAttribute("data-tab");
-          document.getElementById("tab-demo").classList.toggle("hidden", target !== "demo");
-          document.getElementById("tab-workbench").classList.toggle("hidden", target !== "workbench");
-          document.getElementById("tab-expenses").classList.toggle("hidden", target !== "expenses");
-        });
-      });
+    <aside id="expense-drawer" class="drawer" aria-label="Edit expense" style="width: min(460px, 100vw)">
+      <div class="drawer-header">
+        <div>
+          <h2 class="drawer-title" id="exp-drawer-title">Edit Expense</h2>
+          <div id="exp-drawer-subtitle" class="text-muted" style="font-size: 12px; margin-top: 2px"></div>
+        </div>
+        <button id="exp-drawer-close" class="btn btn-quiet">Close</button>
+      </div>
+      <div class="drawer-body" id="exp-drawer-body"></div>
+      <div class="drawer-footer" id="exp-drawer-footer"></div>
+    </aside>
 
-      function renderDemo(data) {
-        const summary = data.summary;
-        const kpiGrid = document.getElementById("kpi-grid");
-        kpiGrid.textContent = "";
+    <div id="auth-modal" class="cmd-modal hidden" role="dialog" aria-label="Workspace access" style="top: 12vh">
+      <div class="surface-header">
+        <h2 class="surface-title" id="auth-modal-title">Workspace Access</h2>
+        <button id="auth-modal-close" class="btn btn-quiet">Close</button>
+      </div>
+      <div id="auth-modal-body" class="form-pad"></div>
+    </div>
 
-        const metrics = [
-          { label: "Processed", value: summary.receipts_processed, cls: "gold" },
-          { label: "High Confidence", value: summary.matched_high, cls: "ok" },
-          { label: "Partial Review", value: summary.partial, cls: "warn" },
-          { label: "Unmatched", value: summary.unmatched, cls: "" },
-        ];
-        for (const m of metrics) {
-          const card = el("div", "kpi");
-          card.appendChild(el("div", "kpi-label", m.label));
-          card.appendChild(el("div", `kpi-value ${m.cls}`, m.value));
-          kpiGrid.appendChild(card);
-        }
-
-        document.getElementById("run-meta").textContent = `run_id: ${summary.run_id.slice(0, 8)}`;
-
-        const tbody = document.getElementById("results-body");
-        tbody.textContent = "";
-        for (const r of summary.per_receipt) {
-          const tr = document.createElement("tr");
-          tr.appendChild(el("td", "mono", r.file || "—"));
-          tr.appendChild(el("td", "", r.merchant || "—"));
-          tr.appendChild(el("td", "mono", r.date || "—"));
-          tr.appendChild(el("td", "mono", r.total ? `$${r.total}` : "—"));
-
-          const statusTd = document.createElement("td");
-          statusTd.appendChild(el("span", badgeClass(r.status), r.status));
-          tr.appendChild(statusTd);
-
-          tr.appendChild(el("td", "mono", `${(r.score * 100).toFixed(1)}%`));
-          tr.appendChild(el("td", "mono", r.matched_expense || "—"));
-          tr.appendChild(
-            el("td", "reason-text", r.reasons && r.reasons.length ? r.reasons.join(", ") : "—")
-          );
-          tbody.appendChild(tr);
-        }
-
-        renderExpenses(data.expenses || [], data.projects || []);
-      }
-
-      function renderExpenses(expenses, projects) {
-        const projMap = new Map(projects.map((p) => [p.id, p]));
-        const tbody = document.getElementById("expenses-body");
-        tbody.textContent = "";
-        for (const exp of expenses) {
-          const tr = document.createElement("tr");
-          const proj = exp.project_id ? projMap.get(exp.project_id) : null;
-          tr.appendChild(el("td", "mono", exp.id));
-          tr.appendChild(el("td", "mono", proj ? `${proj.code || proj.id}` : "—"));
-          tr.appendChild(el("td", "", exp.description));
-          tr.appendChild(el("td", "", exp.merchant_hint || "—"));
-          tr.appendChild(el("td", "mono", exp.expense_date));
-          tr.appendChild(el("td", "mono", `$${exp.amount.amount}`));
-          tr.appendChild(el("td", "", exp.category || "—"));
-          tbody.appendChild(tr);
-        }
-      }
-
-      async function loadDemo(forcePost) {
-        showError("");
-        const btn = document.getElementById("run-demo-btn");
-        btn.disabled = true;
-        try {
-          const res = await fetch("/api/demo", { method: forcePost ? "POST" : "GET" });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          renderDemo(data);
-        } catch (err) {
-          showError(`Failed to run demo reconciliation: ${err.message}`);
-        } finally {
-          btn.disabled = false;
-        }
-      }
-
-      let sampleCache = [];
-      async function loadSamples() {
-        try {
-          const res = await fetch("/api/demo/samples");
-          if (!res.ok) return;
-          const data = await res.json();
-          sampleCache = data.samples || [];
-          const sel = document.getElementById("sample-select");
-          for (const s of sampleCache) {
-            const opt = el("option", "", s.filename);
-            opt.value = s.filename;
-            sel.appendChild(opt);
-          }
-          if (sampleCache.length > 0 && !document.getElementById("wb-text").value) {
-            document.getElementById("wb-filename").value = sampleCache[0].filename;
-            document.getElementById("wb-text").value = sampleCache[0].rawText;
-          }
-        } catch {
-          // Ignore optional preload failure
-        }
-      }
-
-      document.getElementById("sample-select").addEventListener("change", (e) => {
-        const name = e.target.value;
-        const found = sampleCache.find((s) => s.filename === name);
-        if (found) {
-          document.getElementById("wb-filename").value = found.filename;
-          document.getElementById("wb-text").value = found.rawText;
-        }
-      });
-
-      async function submitWorkbench(endpoint) {
-        showError("");
-        const rawText = document.getElementById("wb-text").value;
-        const filename = document.getElementById("wb-filename").value.trim() || "receipt.txt";
-        const channel = document.getElementById("wb-channel").value || undefined;
-        if (!rawText.trim()) {
-          showError("Please enter receipt text before running.");
-          return;
-        }
-        try {
-          const res = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ filename, rawText, channel }),
-          });
-          const payload = await res.json();
-          if (!res.ok) throw new Error(payload.error || `HTTP ${res.status}`);
-
-          const panel = document.getElementById("wb-output-panel");
-          panel.classList.remove("hidden");
-          const title = document.getElementById("wb-output-title");
-          const badge = document.getElementById("wb-output-badge");
-          const pre = document.getElementById("wb-output-json");
-
-          if (endpoint === "/api/match") {
-            title.textContent = `Match Result · Score ${(payload.match.score * 100).toFixed(1)}%`;
-            badge.className = badgeClass(payload.match.confidence);
-            badge.textContent = payload.match.confidence;
-            pre.textContent = JSON.stringify(
-              { match: payload.match, receipt: payload.receipt },
-              null,
-              2
-            );
-          } else {
-            title.textContent = "Normalized Receipt";
-            badge.className = "badge badge-high";
-            badge.textContent = payload.receipt.status;
-            pre.textContent = JSON.stringify(payload.receipt, null, 2);
-          }
-        } catch (err) {
-          showError(`Request failed: ${err.message}`);
-        }
-      }
-
-      document.getElementById("run-demo-btn").addEventListener("click", () => loadDemo(true));
-      document.getElementById("btn-normalize").addEventListener("click", () =>
-        submitWorkbench("/api/normalize")
-      );
-      document.getElementById("btn-match").addEventListener("click", () =>
-        submitWorkbench("/api/match")
-      );
-
-      loadDemo(false);
-      loadSamples();
-    </script>
+    <script src="/app.js"></script>
   </body>
 </html>
