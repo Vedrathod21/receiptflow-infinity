@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReceiptFlow Reconcile</title>
+    <meta
+      name="description"
+      content="Cross-channel receipt normalization and automatic matching to expenses and projects."
+    />
+    <meta property="og:title" content="ReceiptFlow Reconcile" />
+    <meta
+      property="og:description"
+      content="Cross-channel receipt normalization and automatic matching to expenses and projects."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #030509;
+        --surface: #0b1019;
+        --surface-elevated: #111827;
+        --border: rgba(200, 169, 107, 0.22);
+        --border-subtle: rgba(217, 224, 232, 0.12);
+        --gold: #c8a96b;
+        --gold-dim: rgba(200, 169, 107, 0.14);
+        --blue: #315d91;
+        --blue-bright: #5e8cc4;
+        --silver: #d9e0e8;
+        --muted: #8b98a8;
+        --ok: #4ea885;
+        --warn: #d4a44d;
+        --none: #8b98a8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at top right, rgba(49, 93, 145, 0.18), transparent 45%),
+          radial-gradient(circle at top left, rgba(200, 169, 107, 0.08), transparent 40%),
+          var(--bg);
+        color: var(--silver);
+        font-family: "Manrope", system-ui, -apple-system, sans-serif;
+        line-height: 1.5;
+      }
+
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+      }
+
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 40px;
+        font-weight: 700;
+        line-height: 1.05;
+        margin: 0;
+        color: #f4f7fa;
+      }
+
+      .subtitle {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 24px;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .tab {
+        appearance: none;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        color: var(--muted);
+        padding: 10px 16px;
+        font-family: "Manrope", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .tab:hover {
+        color: var(--silver);
+      }
+
+      .tab.active {
+        color: var(--gold);
+        border-bottom-color: var(--gold);
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--gold);
+        background: var(--gold-dim);
+        color: #f4ead4;
+        padding: 10px 18px;
+        font-family: "Manrope", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.15s ease, transform 0.1s ease;
+      }
+
+      .btn:hover:not(:disabled) {
+        background: rgba(200, 169, 107, 0.25);
+      }
+
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+
+      .btn-secondary {
+        border-color: var(--border-subtle);
+        background: rgba(217, 224, 232, 0.06);
+        color: var(--silver);
+      }
+
+      .btn-secondary:hover:not(:disabled) {
+        background: rgba(217, 224, 232, 0.12);
+      }
+
+      .kpis {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+        gap: 14px;
+        margin-bottom: 24px;
+      }
+
+      .kpi {
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+
+      .kpi-label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+
+      .kpi-value {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 28px;
+        font-weight: 500;
+        margin-top: 6px;
+        color: #f4f7fa;
+      }
+
+      .kpi-value.gold {
+        color: var(--gold);
+      }
+
+      .kpi-value.ok {
+        color: var(--ok);
+      }
+
+      .kpi-value.warn {
+        color: var(--warn);
+      }
+
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .panel-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border-subtle);
+        background: rgba(255, 255, 255, 0.015);
+      }
+
+      .panel-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: #f4f7fa;
+        margin: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-subtle);
+        vertical-align: top;
+      }
+
+      th {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        font-weight: 500;
+        background: rgba(0, 0, 0, 0.25);
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      .mono {
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      .badge {
+        display: inline-block;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+
+      .badge-high,
+      .badge-matched {
+        background: rgba(78, 168, 133, 0.16);
+        color: #8ee0be;
+        border: 1px solid rgba(78, 168, 133, 0.4);
+      }
+
+      .badge-medium,
+      .badge-low,
+      .badge-partial {
+        background: rgba(212, 164, 77, 0.16);
+        color: #f2cf8a;
+        border: 1px solid rgba(212, 164, 77, 0.4);
+      }
+
+      .badge-none,
+      .badge-unmatched {
+        background: rgba(139, 152, 168, 0.14);
+        color: #c1ccd8;
+        border: 1px solid rgba(139, 152, 168, 0.35);
+      }
+
+      .form-grid {
+        padding: 18px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      label {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-bottom: 6px;
+        font-family: "IBM Plex Mono", monospace;
+      }
+
+      input,
+      select,
+      textarea {
+        width: 100%;
+        background: #06090f;
+        border: 1px solid var(--border-subtle);
+        border-radius: 6px;
+        color: var(--silver);
+        padding: 10px 12px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+      }
+
+      textarea {
+        min-height: 170px;
+        resize: vertical;
+        line-height: 1.45;
+      }
+
+      input:focus,
+      select:focus,
+      textarea:focus {
+        outline: none;
+        border-color: var(--gold);
+      }
+
+      pre {
+        margin: 0;
+        padding: 16px 18px;
+        background: #06090f;
+        color: #c9d5e2;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        overflow-x: auto;
+        line-height: 1.5;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .error-box {
+        padding: 12px 16px;
+        background: rgba(180, 62, 62, 0.15);
+        border: 1px solid rgba(210, 90, 90, 0.45);
+        color: #f6b3b3;
+        border-radius: 6px;
+        font-size: 13px;
+        margin-bottom: 16px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .reason-text {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      footer {
+        margin-top: 40px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border-subtle);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 11px;
+        color: var(--muted);
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <div class="eyebrow">Cloud Dynasty · ReceiptFlow Reconcile</div>
+          <h1>ReceiptFlow Reconcile</h1>
+          <p class="subtitle">
+            Cross-channel receipt normalization and automatic matching to expenses and projects.
+          </p>
+        </div>
+        <button id="run-demo-btn" class="btn">Run Batch Demo</button>
+      </header>
+
+      <div id="error-banner" class="error-box hidden"></div>
+
+      <nav class="tabs" aria-label="Workspace modes">
+        <button class="tab active" data-tab="demo">Demo Reconciliation</button>
+        <button class="tab" data-tab="workbench">Normalize &amp; Match</button>
+        <button class="tab" data-tab="expenses">Demo Expenses</button>
+      </nav>
+
+      <section id="tab-demo">
+        <div class="kpis" id="kpi-grid"></div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Reconciliation Results</h2>
+            <span id="run-meta" class="mono reason-text"></span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>File</th>
+                  <th>Merchant</th>
+                  <th>Date</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Score</th>
+                  <th>Matched Expense</th>
+                  <th>Signals</th>
+                </tr>
+              </thead>
+              <tbody id="results-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-workbench" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Single Receipt Intake</h2>
+            <div class="actions">
+              <select id="sample-select" aria-label="Load sample receipt" style="width: auto">
+                <option value="">Load sample receipt…</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="row">
+              <div>
+                <label for="wb-filename">Filename</label>
+                <input id="wb-filename" type="text" value="receipt.txt" />
+              </div>
+              <div>
+                <label for="wb-channel">Capture Channel (optional)</label>
+                <select id="wb-channel">
+                  <option value="">Auto-detect</option>
+                  <option value="paper_scan">paper_scan</option>
+                  <option value="mobile_photo">mobile_photo</option>
+                  <option value="pdf_upload">pdf_upload</option>
+                  <option value="email_attachment">email_attachment</option>
+                  <option value="cloud_drive">cloud_drive</option>
+                  <option value="api_ingest">api_ingest</option>
+                  <option value="unknown">unknown</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label for="wb-text">Receipt Text</label>
+              <textarea
+                id="wb-text"
+                placeholder="Paste receipt text here to normalize and match against open demo expenses..."
+              ></textarea>
+            </div>
+            <div class="actions">
+              <button id="btn-normalize" class="btn btn-secondary">Normalize Only</button>
+              <button id="btn-match" class="btn">Normalize &amp; Match</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="wb-output-panel" class="panel hidden">
+          <div class="panel-header">
+            <h2 class="panel-title" id="wb-output-title">Output</h2>
+            <span id="wb-output-badge" class="badge"></span>
+          </div>
+          <pre id="wb-output-json"></pre>
+        </div>
+      </section>
+
+      <section id="tab-expenses" class="hidden">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Synthetic Demo Expenses</h2>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Project</th>
+                  <th>Description</th>
+                  <th>Merchant Hint</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Category</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <span>CLOUD DYNASTY · Beyond Boundaries. Beyond Time.</span>
+        <span>Rule &amp; fuzzy-based matching · In-memory synthetic demo expenses</span>
+      </footer>
+    </div>
+
+    <script>
+      const errorBanner = document.getElementById("error-banner");
+
+      function showError(msg) {
+        if (!msg) {
+          errorBanner.classList.add("hidden");
+          errorBanner.textContent = "";
+          return;
+        }
+        errorBanner.textContent = msg;
+        errorBanner.classList.remove("hidden");
+      }
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function badgeClass(statusOrConf) {
+        if (statusOrConf === "matched" || statusOrConf === "high") return "badge badge-high";
+        if (statusOrConf === "partial" || statusOrConf === "medium" || statusOrConf === "low") {
+          return "badge badge-medium";
+        }
+        return "badge badge-none";
+      }
+
+      // Tabs
+      document.querySelectorAll(".tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+          btn.classList.add("active");
+          const target = btn.getAttribute("data-tab");
+          document.getElementById("tab-demo").classList.toggle("hidden", target !== "demo");
+          document.getElementById("tab-workbench").classList.toggle("hidden", target !== "workbench");
+          document.getElementById("tab-expenses").classList.toggle("hidden", target !== "expenses");
+        });
+      });
+
+      function renderDemo(data) {
+        const summary = data.summary;
+        const kpiGrid = document.getElementById("kpi-grid");
+        kpiGrid.textContent = "";
+
+        const metrics = [
+          { label: "Processed", value: summary.receipts_processed, cls: "gold" },
+          { label: "High Confidence", value: summary.matched_high, cls: "ok" },
+          { label: "Partial Review", value: summary.partial, cls: "warn" },
+          { label: "Unmatched", value: summary.unmatched, cls: "" },
+        ];
+        for (const m of metrics) {
+          const card = el("div", "kpi");
+          card.appendChild(el("div", "kpi-label", m.label));
+          card.appendChild(el("div", `kpi-value ${m.cls}`, m.value));
+          kpiGrid.appendChild(card);
+        }
+
+        document.getElementById("run-meta").textContent = `run_id: ${summary.run_id.slice(0, 8)}`;
+
+        const tbody = document.getElementById("results-body");
+        tbody.textContent = "";
+        for (const r of summary.per_receipt) {
+          const tr = document.createElement("tr");
+          tr.appendChild(el("td", "mono", r.file || "—"));
+          tr.appendChild(el("td", "", r.merchant || "—"));
+          tr.appendChild(el("td", "mono", r.date || "—"));
+          tr.appendChild(el("td", "mono", r.total ? `$${r.total}` : "—"));
+
+          const statusTd = document.createElement("td");
+          statusTd.appendChild(el("span", badgeClass(r.status), r.status));
+          tr.appendChild(statusTd);
+
+          tr.appendChild(el("td", "mono", `${(r.score * 100).toFixed(1)}%`));
+          tr.appendChild(el("td", "mono", r.matched_expense || "—"));
+          tr.appendChild(
+            el("td", "reason-text", r.reasons && r.reasons.length ? r.reasons.join(", ") : "—")
+          );
+          tbody.appendChild(tr);
+        }
+
+        renderExpenses(data.expenses || [], data.projects || []);
+      }
+
+      function renderExpenses(expenses, projects) {
+        const projMap = new Map(projects.map((p) => [p.id, p]));
+        const tbody = document.getElementById("expenses-body");
+        tbody.textContent = "";
+        for (const exp of expenses) {
+          const tr = document.createElement("tr");
+          const proj = exp.project_id ? projMap.get(exp.project_id) : null;
+          tr.appendChild(el("td", "mono", exp.id));
+          tr.appendChild(el("td", "mono", proj ? `${proj.code || proj.id}` : "—"));
+          tr.appendChild(el("td", "", exp.description));
+          tr.appendChild(el("td", "", exp.merchant_hint || "—"));
+          tr.appendChild(el("td", "mono", exp.expense_date));
+          tr.appendChild(el("td", "mono", `$${exp.amount.amount}`));
+          tr.appendChild(el("td", "", exp.category || "—"));
+          tbody.appendChild(tr);
+        }
+      }
+
+      async function loadDemo(forcePost) {
+        showError("");
+        const btn = document.getElementById("run-demo-btn");
+        btn.disabled = true;
+        try {
+          const res = await fetch("/api/demo", { method: forcePost ? "POST" : "GET" });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          renderDemo(data);
+        } catch (err) {
+          showError(`Failed to run demo reconciliation: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      let sampleCache = [];
+      async function loadSamples() {
+        try {
+          const res = await fetch("/api/demo/samples");
+          if (!res.ok) return;
+          const data = await res.json();
+          sampleCache = data.samples || [];
+          const sel = document.getElementById("sample-select");
+          for (const s of sampleCache) {
+            const opt = el("option", "", s.filename);
+            opt.value = s.filename;
+            sel.appendChild(opt);
+          }
+          if (sampleCache.length > 0 && !document.getElementById("wb-text").value) {
+            document.getElementById("wb-filename").value = sampleCache[0].filename;
+            document.getElementById("wb-text").value = sampleCache[0].rawText;
+          }
+        } catch {
+          // Ignore optional preload failure
+        }
+      }
+
+      document.getElementById("sample-select").addEventListener("change", (e) => {
+        const name = e.target.value;
+        const found = sampleCache.find((s) => s.filename === name);
+        if (found) {
+          document.getElementById("wb-filename").value = found.filename;
+          document.getElementById("wb-text").value = found.rawText;
+        }
+      });
+
+      async function submitWorkbench(endpoint) {
+        showError("");
+        const rawText = document.getElementById("wb-text").value;
+        const filename = document.getElementById("wb-filename").value.trim() || "receipt.txt";
+        const channel = document.getElementById("wb-channel").value || undefined;
+        if (!rawText.trim()) {
+          showError("Please enter receipt text before running.");
+          return;
+        }
+        try {
+          const res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ filename, rawText, channel }),
+          });
+          const payload = await res.json();
+          if (!res.ok) throw new Error(payload.error || `HTTP ${res.status}`);
+
+          const panel = document.getElementById("wb-output-panel");
+          panel.classList.remove("hidden");
+          const title = document.getElementById("wb-output-title");
+          const badge = document.getElementById("wb-output-badge");
+          const pre = document.getElementById("wb-output-json");
+
+          if (endpoint === "/api/match") {
+            title.textContent = `Match Result · Score ${(payload.match.score * 100).toFixed(1)}%`;
+            badge.className = badgeClass(payload.match.confidence);
+            badge.textContent = payload.match.confidence;
+            pre.textContent = JSON.stringify(
+              { match: payload.match, receipt: payload.receipt },
+              null,
+              2
+            );
+          } else {
+            title.textContent = "Normalized Receipt";
+            badge.className = "badge badge-high";
+            badge.textContent = payload.receipt.status;
+            pre.textContent = JSON.stringify(payload.receipt, null, 2);
+          }
+        } catch (err) {
+          showError(`Request failed: ${err.message}`);
+        }
+      }
+
+      document.getElementById("run-demo-btn").addEventListener("click", () => loadDemo(true));
+      document.getElementById("btn-normalize").addEventListener("click", () =>
+        submitWorkbench("/api/normalize")
+      );
+      document.getElementById("btn-match").addEventListener("click", () =>
+        submitWorkbench("/api/match")
+      );
+
+      loadDemo(false);
+      loadSamples();
+    </script>
+  </body>
+</html>

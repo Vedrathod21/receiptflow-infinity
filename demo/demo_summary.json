@@ -1,10 +1,10 @@
 {
-  "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile",
+  "brand": "Cloud Dynasty · ReceiptFlow Reconcile",
   "receipts_processed": 6,
   "matched_high": 5,
   "partial": 0,
   "unmatched": 1,
-  "run_id": "23020358-a1a0-4018-9e10-4bf4098ae16a",
+  "run_id": "64f18b0a-6d73-4d1e-a9ec-eb415efdb8ba",
   "artifacts": {
     "normalized_receipts": "demo/normalized_receipts.json",
     "report": "demo/reconciliation_report.json",
@@ -97,7 +97,7 @@
       "total": "19.99",
       "date": "2026-12-24",
       "status": "unmatched",
-      "score": 0.335,
+      "score": 0.29,
       "confidence": "none",
       "matched_expense": null,
       "reasons": [

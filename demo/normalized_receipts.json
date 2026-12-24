@@ -1,9 +1,9 @@
 [
   {
-    "id": "c36be68d-1cfe-44c7-b91a-2372a800cb4f",
+    "id": "d37a3fad-8a24-469a-ba4c-5b2ab5f0db6a",
     "source_channel": "unknown",
     "original_filename": "mobile_photo_olive.txt",
-    "original_path": "demo/sample_receipts/mobile_photo_olive.txt",
+    "original_path": "/app/applet/demo/sample_receipts/mobile_photo_olive.txt",
     "merchant": "Olive Garden",
     "merchant_normalized": "olive garden",
     "transaction_date": "2026-12-22",
@@ -29,20 +29,20 @@
       "merchant match (Olive Garden)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:29:20.070985",
-    "updated_at": "2026-12-24T06:29:20.070988",
+    "created_at": "2026-12-24T06:42:19.661Z",
+    "updated_at": "2026-12-24T06:42:19.665Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
   },
   {
-    "id": "3ba8e031-20e2-47b9-870b-80fa46b8a0de",
+    "id": "3141a783-7ed1-4b82-86c3-dcf99c098e75",
     "source_channel": "unknown",
     "original_filename": "scan_uber.txt",
-    "original_path": "demo/sample_receipts/scan_uber.txt",
+    "original_path": "/app/applet/demo/sample_receipts/scan_uber.txt",
     "merchant": "Uber",
     "merchant_normalized": "uber",
     "transaction_date": "2026-12-19",
@@ -68,20 +68,20 @@
       "merchant match (Uber)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:29:20.071681",
-    "updated_at": "2026-12-24T06:29:20.071683",
+    "created_at": "2026-12-24T06:42:19.662Z",
+    "updated_at": "2026-12-24T06:42:19.665Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
   },
   {
-    "id": "19f93a0c-fb2b-497b-bda9-c5dbdfa5b653",
+    "id": "2fdf100c-f005-4600-85c9-118a0f403ca3",
     "source_channel": "unknown",
     "original_filename": "pdf_staples.txt",
-    "original_path": "demo/sample_receipts/pdf_staples.txt",
+    "original_path": "/app/applet/demo/sample_receipts/pdf_staples.txt",
     "merchant": "Staples",
     "merchant_normalized": "staples",
     "transaction_date": "2026-12-23",
@@ -107,20 +107,20 @@
       "merchant match (Staples)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:29:20.072222",
-    "updated_at": "2026-12-24T06:29:20.072224",
+    "created_at": "2026-12-24T06:42:19.663Z",
+    "updated_at": "2026-12-24T06:42:19.666Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
   },
   {
-    "id": "8012bc4d-73c4-4858-9720-a37f2d6d5f31",
+    "id": "f040fb46-97bd-4173-82b2-f91d436af519",
     "source_channel": "unknown",
     "original_filename": "photo_starbucks.txt",
-    "original_path": "demo/sample_receipts/photo_starbucks.txt",
+    "original_path": "/app/applet/demo/sample_receipts/photo_starbucks.txt",
     "merchant": "Starbucks Coffee",
     "merchant_normalized": "starbucks",
     "transaction_date": "2026-12-21",
@@ -146,20 +146,20 @@
       "merchant match (Starbucks)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:29:20.072768",
-    "updated_at": "2026-12-24T06:29:20.072770",
+    "created_at": "2026-12-24T06:42:19.663Z",
+    "updated_at": "2026-12-24T06:42:19.666Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
   },
   {
-    "id": "6257a70b-6f0a-4cdb-a373-aa4fe64a4bb4",
+    "id": "ecd7c736-a979-418d-a9e0-dde1d98256e8",
     "source_channel": "unknown",
     "original_filename": "email_aws.txt",
-    "original_path": "demo/sample_receipts/email_aws.txt",
+    "original_path": "/app/applet/demo/sample_receipts/email_aws.txt",
     "merchant": "Amazon Web Services Inc.",
     "merchant_normalized": "amazon web services inc",
     "transaction_date": "2026-12-17",
@@ -185,20 +185,20 @@
       "merchant match (Amazon Web Services)",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:29:20.073282",
-    "updated_at": "2026-12-24T06:29:20.073284",
+    "created_at": "2026-12-24T06:42:19.663Z",
+    "updated_at": "2026-12-24T06:42:19.667Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
   },
   {
-    "id": "882b9670-07d0-43c6-9fcb-d2e00676b0f0",
+    "id": "32a4633d-73c2-4bd7-ba37-2ce5b992f7fe",
     "source_channel": "unknown",
     "original_filename": "noise_unmatched.txt",
-    "original_path": "demo/sample_receipts/noise_unmatched.txt",
+    "original_path": "/app/applet/demo/sample_receipts/noise_unmatched.txt",
     "merchant": "Screwdriver Set",
     "merchant_normalized": "screwdriver set",
     "transaction_date": "2026-12-24",
@@ -216,19 +216,19 @@
     "status": "unmatched",
     "matched_expense_id": null,
     "matched_project_id": null,
-    "match_score": 0.335,
+    "match_score": 0.29,
     "match_confidence": "none",
     "match_reasons": [
       "same or adjacent date",
       "project affinity"
     ],
-    "created_at": "2026-12-24T06:29:20.073790",
-    "updated_at": "2026-12-24T06:29:20.073792",
+    "created_at": "2026-12-24T06:42:19.663Z",
+    "updated_at": "2026-12-24T06:42:19.667Z",
     "tags": [
       "normalized",
       "channel:unknown"
     ],
     "notes": null,
-    "brand": "Cloud Dynasty \u00b7 ReceiptFlow Reconcile"
+    "brand": "Cloud Dynasty · ReceiptFlow Reconcile"
   }
 ]

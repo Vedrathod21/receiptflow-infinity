@@ -1,7 +1,7 @@
 {
-  "run_id": "23020358-a1a0-4018-9e10-4bf4098ae16a",
-  "started_at": "2026-12-24T06:29:20.073892",
-  "finished_at": "2026-12-24T06:29:20.074528",
+  "run_id": "64f18b0a-6d73-4d1e-a9ec-eb415efdb8ba",
+  "started_at": "2026-12-24T06:42:19.663Z",
+  "finished_at": "2026-12-24T06:42:19.668Z",
   "receipts_processed": 6,
   "matched": 5,
   "partial": 0,
@@ -11,7 +11,7 @@
   "low_confidence": 0,
   "results": [
     {
-      "receipt_id": "c36be68d-1cfe-44c7-b91a-2372a800cb4f",
+      "receipt_id": "d37a3fad-8a24-469a-ba4c-5b2ab5f0db6a",
       "expense_id": "exp-001",
       "project_id": "prj-alpha",
       "score": 0.965,
@@ -25,7 +25,7 @@
       "suggested_action": "auto_accept"
     },
     {
-      "receipt_id": "3ba8e031-20e2-47b9-870b-80fa46b8a0de",
+      "receipt_id": "3141a783-7ed1-4b82-86c3-dcf99c098e75",
       "expense_id": "exp-002",
       "project_id": "prj-alpha",
       "score": 0.965,
@@ -39,7 +39,7 @@
       "suggested_action": "auto_accept"
     },
     {
-      "receipt_id": "19f93a0c-fb2b-497b-bda9-c5dbdfa5b653",
+      "receipt_id": "2fdf100c-f005-4600-85c9-118a0f403ca3",
       "expense_id": "exp-003",
       "project_id": "prj-beta",
       "score": 0.965,
@@ -53,7 +53,7 @@
       "suggested_action": "auto_accept"
     },
     {
-      "receipt_id": "8012bc4d-73c4-4858-9720-a37f2d6d5f31",
+      "receipt_id": "f040fb46-97bd-4173-82b2-f91d436af519",
       "expense_id": "exp-004",
       "project_id": "prj-beta",
       "score": 0.965,
@@ -67,7 +67,7 @@
       "suggested_action": "auto_accept"
     },
     {
-      "receipt_id": "6257a70b-6f0a-4cdb-a373-aa4fe64a4bb4",
+      "receipt_id": "ecd7c736-a979-418d-a9e0-dde1d98256e8",
       "expense_id": "exp-005",
       "project_id": "prj-gamma",
       "score": 0.965,
@@ -81,10 +81,10 @@
       "suggested_action": "auto_accept"
     },
     {
-      "receipt_id": "882b9670-07d0-43c6-9fcb-d2e00676b0f0",
+      "receipt_id": "32a4633d-73c2-4bd7-ba37-2ce5b992f7fe",
       "expense_id": null,
       "project_id": null,
-      "score": 0.335,
+      "score": 0.29,
       "confidence": "none",
       "reasons": [
         "same or adjacent date",

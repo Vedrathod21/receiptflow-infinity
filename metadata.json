@@ -1,0 +1,5 @@
+{
+  "name": "ReceiptFlow Reconcile",
+  "description": "Cross-channel receipt normalization and automatic matching to expenses and projects.",
+  "requestFramePermissions": []
+}
